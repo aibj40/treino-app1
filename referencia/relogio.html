@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warm-up interval timer</title>
+<meta name="claude:search" content="One-screen interval timer for a 5 minute warm-up: 10 seconds to get ready, then 5 rounds of 50 seconds of exercise and 10 seconds of rest. Press Start and follow the big countdown, which changes color for get ready, exercise and rest, gives one short beep at each change and shows the round and the total time left. Preparation, rounds, exercise and rest times can be adjusted. Labels are in English with small Portuguese translations that can be switched off. Also known as a round timer or Tabata style timer.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{/* plan: everything on one phone screen; a stage that fills the height and changes color with the phase (blue get ready, orange exercise, green rest), huge digits, rounds and time left in one row, controls under it, settings folded at the bottom */
+--bg:#EAF2FB;--surface:#FFFFFF;--ink:#0B1F3A;--muted:#3F5A7A;--blue:#0066B1;--sky:#CFE6FB;--line:#C5DAF0;--ok:#157F56;--ok-ink:#FFFFFF;--btn:#0066B1;--btn-ink:#FFFFFF;
+--st-prep:#0A3D78;--st-work:#C2410C;--st-rest:#157F56;--st-done:#0066B1;--st-ink:#FFFFFF;--st-track:rgba(255,255,255,.28);
+--display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#071426;--surface:#0F2342;--ink:#EAF2FC;--muted:#A9BEDA;--blue:#6DB6FF;--sky:#173A66;--line:#24426B;--ok:#4AD39B;--ok-ink:#062A1C;--btn:#1C69D4;--btn-ink:#FFFFFF;--st-prep:#12305C;--st-work:#B43C0A;--st-rest:#126B48;--st-done:#1C69D4}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#071426;--surface:#0F2342;--ink:#EAF2FC;--muted:#A9BEDA;--blue:#6DB6FF;--sky:#173A66;--line:#24426B;--ok:#4AD39B;--ok-ink:#062A1C;--btn:#1C69D4;--btn-ink:#FFFFFF;--st-prep:#12305C;--st-work:#B43C0A;--st-rest:#126B48;--st-done:#1C69D4}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--body)}
+main{max-width:560px;min-height:100%;margin:0 auto;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+h1{font-family:var(--display);font-weight:600;margin:0;line-height:1.1}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+.tr{display:block;font:400 15px/1.3 var(--body);color:var(--muted)}
+.sem-pt .tr{display:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.palco{flex:1 1 auto;min-height:260px;border-radius:28px;padding:16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:var(--st-prep);color:var(--st-ink);transition:background-color .25s}
+.palco[data-fase="work"]{background:var(--st-work)}
+.palco[data-fase="rest"]{background:var(--st-rest)}
+.palco[data-fase="done"]{background:var(--st-done)}
+.palco .tr{color:inherit;opacity:.9}
+.palco h1{font-size:40px}
+.rodada{font:600 21px/1.2 var(--display);margin-top:6px}
+.tempo{font:700 clamp(100px,34vw,230px)/1 var(--display);font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.barra{width:100%;height:14px;border-radius:99px;background:var(--st-track);overflow:hidden}
+.barra i{display:block;height:100%;width:0;border-radius:99px;background:var(--st-ink)}
+.prox{font-size:19px;font-weight:700;margin-top:10px}
+</style>
+<section class="palco" id="palco" data-fase="idle">
+  <h1><span id="fase-en">Warm-up</span><small class="tr" id="fase-pt" lang="pt-BR">aquecimento</small></h1>
+  <p class="rodada"><span id="rodada-en">5 rounds: 50 sec on, 10 sec rest</span><small class="tr" id="rodada-pt" lang="pt-BR">5 séries: 50 s de exercício, 10 s de descanso</small></p>
+  <p class="tempo" id="tempo" role="timer">5:00</p>
+  <div class="barra"><i id="barra"></i></div>
+  <p class="prox"><span id="prox-en">Starts with 10 sec to get ready</span><small class="tr" id="prox-pt" lang="pt-BR">começa com 10 s de preparação</small></p>
+</section>
+
+<style>
+.geral{display:flex;align-items:center;gap:10px}
+.trilha{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.trilha li{flex:1 1 38px;min-width:38px;max-width:60px;height:46px;border-radius:99px;display:grid;place-items:center;font:600 19px var(--display);background:var(--surface);border:2px solid var(--line);color:var(--muted)}
+.trilha .atual{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.trilha .feito{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
+.resta{flex:none;text-align:right;line-height:1.15;font-size:16px;font-weight:700}
+.resta b{display:block;font:600 28px/1 var(--display);color:var(--blue);font-variant-numeric:tabular-nums}
+</style>
+<div class="geral">
+  <ol class="trilha" id="trilha" aria-label="Rounds">
+    <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li>
+  </ol>
+  <p class="resta">Time left<b id="resta">5:10</b><small class="tr" lang="pt-BR">tempo restante</small></p>
+</div>
+
+<style>
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acoes button{min-height:60px;border-radius:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:600 20px/1.15 var(--display)}
+.acoes .principal{grid-column:1/-1;min-height:80px;background:var(--btn);border-color:var(--btn);color:var(--btn-ink);font-size:32px}
+.acoes .principal .tr{color:inherit;opacity:.9}
+.acoes button:disabled{opacity:.45;cursor:default}
+</style>
+<div class="acoes">
+  <button class="principal" id="go" type="button"><span id="go-en">Start</span><small class="tr" id="go-pt" lang="pt-BR">começar</small></button>
+  <button id="skip" type="button" disabled>Skip<small class="tr" lang="pt-BR">pular etapa</small></button>
+  <button id="reset" type="button" disabled>Reset<small class="tr" lang="pt-BR">zerar</small></button>
+</div>
+
+<style>
+.ajustes{background:var(--surface);border:2px solid var(--line);border-radius:18px}
+.ajustes summary{min-height:56px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font:600 20px/1.15 var(--display)}
+.ajustes summary::-webkit-details-marker{display:none}
+.ajustes summary::after{content:"+";font:700 28px/1 var(--display);color:var(--blue)}
+.ajustes[open] summary::after{content:"−"}
+@media (max-height:720px){main{gap:8px;padding:10px 12px 12px}.palco{min-height:0;padding:12px 16px}.palco h1{font-size:32px}.tempo{font-size:clamp(84px,26vw,160px);margin:4px 0 8px}.prox{margin-top:6px}.acoes .principal{min-height:64px;font-size:28px}.acoes button{min-height:52px}.ajustes summary{min-height:52px}}
+.dentro{padding:4px 14px 16px;display:flex;flex-direction:column;gap:14px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bloco{background:var(--bg);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.bloco b{font-size:18px;line-height:1.2}
+.bloco output{font:600 26px/1.2 var(--display);color:var(--blue);font-variant-numeric:tabular-nums}
+.step{display:flex;gap:8px;margin-top:4px}
+.step button{flex:1;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 28px/1 var(--display)}
+.step button:disabled{opacity:.4;cursor:default}
+.total{font-size:19px}
+.total b{font:600 24px var(--display);color:var(--blue);font-variant-numeric:tabular-nums}
+.chave{display:flex;align-items:center;gap:12px;font-weight:700;cursor:pointer}
+.chave input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--btn)}
+.chave span{display:flex;flex-direction:column;line-height:1.2}
+.nota{color:var(--muted);font-size:17px}
+.teste{align-self:flex-start;min-height:52px;padding:6px 18px;border-radius:14px;border:2px solid var(--btn);background:var(--surface);color:var(--blue);font-weight:700;font-size:18px;line-height:1.15;text-align:left}
+.teste .tr{color:inherit;opacity:.8;font-size:14px}
+</style>
+<details class="ajustes">
+  <summary><span>Settings<small class="tr" lang="pt-BR">ajustes: tempos, som e tradução</small></span></summary>
+  <div class="dentro">
+    <div class="grade">
+      <div class="bloco"><b>Get ready<small class="tr" lang="pt-BR">preparação</small></b><output id="v-prep">10 sec</output>
+        <div class="step"><button type="button" data-k="prep" data-d="-1" aria-label="Less time to get ready">−</button><button type="button" data-k="prep" data-d="1" aria-label="More time to get ready">+</button></div></div>
+      <div class="bloco"><b>Rounds<small class="tr" lang="pt-BR">séries</small></b><output id="v-rounds">5</output>
+        <div class="step"><button type="button" data-k="rounds" data-d="-1" aria-label="Fewer rounds">−</button><button type="button" data-k="rounds" data-d="1" aria-label="More rounds">+</button></div></div>
+      <div class="bloco"><b>Exercise<small class="tr" lang="pt-BR">exercício</small></b><output id="v-work">50 sec</output>
+        <div class="step"><button type="button" data-k="work" data-d="-1" aria-label="Less exercise time">−</button><button type="button" data-k="work" data-d="1" aria-label="More exercise time">+</button></div></div>
+      <div class="bloco"><b>Rest<small class="tr" lang="pt-BR">descanso</small></b><output id="v-rest">10 sec</output>
+        <div class="step"><button type="button" data-k="rest" data-d="-1" aria-label="Less rest time">−</button><button type="button" data-k="rest" data-d="1" aria-label="More rest time">+</button></div></div>
+    </div>
+    <p class="total">Total time <b id="total">5:10</b><small class="tr" lang="pt-BR">tempo total, com a preparação</small></p>
+    <label class="chave"><input type="checkbox" id="opt-som" checked><span>Sound<small class="tr" lang="pt-BR">som: um bipe curto a cada troca de etapa</small></span></label>
+    <label class="chave"><input type="checkbox" id="opt-forte" checked><span>Beep in silent mode<small class="tr" lang="pt-BR">bipe mesmo com o iPhone no silencioso; pausa outras músicas enquanto o relógio roda</small></span></label>
+    <button class="teste" type="button" id="beep-test">Test beep<small class="tr" lang="pt-BR">testar o bipe</small></button>
+    <label class="chave"><input type="checkbox" id="opt-pt" checked><span>Portuguese translation<small class="tr" lang="pt-BR">tradução em português, em letra menor</small></span></label>
+    <p class="nota">Keep the screen on and the volume up. If the phone locks, the beeps stop.<small class="tr" lang="pt-BR">Deixe a tela ligada e o volume alto. Se o celular bloquear, os bipes param.</small></p>
+  </div>
+</details>
+
+</main>
+
+<script>
+(function(){
+  var KEY='hiit-timer-v1';
+  var cfg={prep:10,rounds:5,work:50,rest:10,sound:true,forte:true,pt:true};
+  var LIM={prep:[0,30,5],rounds:[1,20,1],work:[10,180,5],rest:[0,120,5]};
+  try{
+    var s=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(s){
+      ['prep','rounds','work','rest'].forEach(function(k){if(typeof s[k]==='number'&&s[k]>=LIM[k][0]&&s[k]<=LIM[k][1])cfg[k]=s[k];});
+      cfg.sound=s.sound!==false;cfg.forte=s.forte!==false;cfg.pt=s.pt!==false;
+    }
+  }catch(e){}
+  function salvar(){try{localStorage.setItem(KEY,JSON.stringify(cfg));}catch(e){}}
+
+  var NOME={prep:['Get ready','prepare-se'],work:['Exercise','exercício'],rest:['Rest','descanso']};
+  var $=function(id){return document.getElementById(id);};
+  var palco=$('palco'),tempo=$('tempo'),barra=$('barra'),trilha=$('trilha'),resta=$('resta'),go=$('go'),skip=$('skip'),reset=$('reset');
+  var fases=[],i=0,estado='idle',fimEm=0,restaMs=0,ultimoSeg=-1,relogio=null,actx=null,trava=null;
+
+  /* the session: get ready, then every round is exercise followed by rest */
+  function montar(){
+    fases=[];
+    if(cfg.prep>0)fases.push({t:'prep',d:cfg.prep,r:0});
+    for(var r=1;r<=cfg.rounds;r++){
+      fases.push({t:'work',d:cfg.work,r:r});
+      if(cfg.rest>0)fases.push({t:'rest',d:cfg.rest,r:r});
+    }
+  }
+  function soma(de){var t=0;for(var k=de;k<fases.length;k++)t+=fases[k].d;return t;}
+  function fmt(s){s=Math.max(0,s);var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
+  function txt(id,en,pt){$(id+'-en').textContent=en;$(id+'-pt').textContent=pt;}
+
+  function pintarTrilha(){
+    var html='',f=fases[i];
+    for(var r=1;r<=cfg.rounds;r++){
+      var cls='';
+      if(estado==='done')cls='feito';
+      else if(estado!=='idle'&&f.r){if(r<f.r)cls='feito';else if(r===f.r)cls='atual';}
+      html+='<li'+(cls?' class="'+cls+'"':'')+'>'+r+'</li>';
+    }
+    trilha.innerHTML=html;
+  }
+  function pintarTempo(seg){
+    var f=fases[i];
+    tempo.textContent=fmt(seg);
+    barra.style.width=Math.min(100,100*(1-seg/f.d))+'%';
+    resta.textContent=fmt(seg+soma(i+1));
+  }
+  function pintar(){
+    if(estado==='idle'){
+      palco.setAttribute('data-fase','idle');
+      txt('fase','Warm-up','aquecimento');
+      txt('rodada',cfg.rounds+' rounds: '+cfg.work+' sec on'+(cfg.rest?', '+cfg.rest+' sec rest':''),cfg.rounds+' séries: '+cfg.work+' s de exercício'+(cfg.rest?', '+cfg.rest+' s de descanso':''));
+      tempo.textContent=fmt(soma(0)-cfg.prep);barra.style.width='0%';resta.textContent=fmt(soma(0));
+      if(cfg.prep)txt('prox','Starts with '+cfg.prep+' sec to get ready','começa com '+cfg.prep+' s de preparação');
+      else txt('prox','Starts right away','começa na hora');
+    }else if(estado==='done'){
+      palco.setAttribute('data-fase','done');
+      txt('fase','Done','fim do aquecimento');
+      txt('rodada','Nice work','bom trabalho');
+      tempo.textContent='0:00';barra.style.width='100%';resta.textContent='0:00';
+      txt('prox','Press Start to go again','toque em Start para repetir');
+    }else{
+      var f=fases[i],n=fases[i+1];
+      palco.setAttribute('data-fase',f.t);
+      txt('fase',NOME[f.t][0],NOME[f.t][1]);
+      if(f.t==='prep')txt('rodada',cfg.rounds+' rounds ahead',cfg.rounds+' séries pela frente');
+      else txt('rodada','Round '+f.r+' of '+cfg.rounds,'série '+f.r+' de '+cfg.rounds);
+      if(n)txt('prox','Next: '+NOME[n.t][0]+', '+n.d+' sec','a seguir: '+NOME[n.t][1]+', '+n.d+' s');
+      else if(f.t==='rest')txt('prox','Last rest, almost done','último descanso, quase lá');
+      else txt('prox','Last one, finish strong','última série, termine forte');
+      pintarTempo(Math.ceil((estado==='pause'?restaMs:fimEm-Date.now())/1000));
+    }
+    var rot={idle:['Start','começar'],run:['Pause','pausar'],pause:['Resume','continuar'],done:['Start again','começar de novo']}[estado];
+    txt('go',rot[0],rot[1]);
+    skip.disabled=!(estado==='run'||estado==='pause');
+    reset.disabled=estado==='idle';
+    var parado=estado==='idle'||estado==='done';
+    Array.prototype.forEach.call(document.querySelectorAll('.step button'),function(b){b.disabled=!parado;});
+    pintarTrilha();
+  }
+  function pintarAjustes(){
+    $('v-prep').textContent=cfg.prep?cfg.prep+' sec':'off';
+    $('v-rounds').textContent=cfg.rounds;
+    $('v-work').textContent=cfg.work+' sec';
+    $('v-rest').textContent=cfg.rest?cfg.rest+' sec':'off';
+    $('total').textContent=fmt(soma(0));
+    $('opt-som').checked=cfg.sound;$('opt-forte').checked=cfg.forte;$('opt-pt').checked=cfg.pt;
+    document.body.classList.toggle('sem-pt',!cfg.pt);
+  }
+
+  /* sound: one short beep at every change. An iPhone in silent mode mutes page sounds, so the "silent mode" option moves them to the media channel: a playback audio session plus a silent track that plays while the timer runs */
+  var SIL='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//sQxAADwAABpAAAACAAADSAAAAETEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xLEKYPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xDEU4PAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsR9A8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EMSnA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sSxNCDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xLE1YPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsTVg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EMTWA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sSxNWDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xLE1YPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsTVg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EMTWA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sSxNWDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xLE1YPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsTVg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EMTWA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sSxNWDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xLE1YPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsTVg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EMTWA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sSxNWDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xLE1YPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsTVg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EMTWA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sSxNWDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xLE1YPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsTVg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EMTWA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sSxNWDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xLE1YPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsTVg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVf/7EMTWA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sSxNWDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsTVg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EMTWA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sSxNWDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xLE1YPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsTVg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EMTWA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sSxNWDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xLE1YPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsTVg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EMTWA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sSxNWDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xLE1YPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsTVg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EMTWA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sSxNWDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFX/+xLE1YPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EsTVg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EMTWA8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sSxNWDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQxNYDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
+  var mudo=null,desligaT=null;
+  function FORTE(){return cfg.sound&&cfg.forte;}
+  function ctxSom(){
+    try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;actx=actx||new AC();if(actx.state!=='running')actx.resume();return actx;}catch(e){return null;}
+  }
+  function ligarSom(){            /* always called from a tap */
+    clearTimeout(desligaT);
+    ctxSom();
+    if(!FORTE())return;
+    try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+    try{
+      if(!mudo){mudo=new Audio(SIL);mudo.loop=true;mudo.setAttribute('playsinline','');mudo.setAttribute('x-webkit-airplay','deny');}
+      var p=mudo.play();if(p&&p.catch)p.catch(function(){});
+    }catch(e){}
+  }
+  function desligarSom(atraso){
+    clearTimeout(desligaT);
+    desligaT=setTimeout(function(){
+      try{if(mudo)mudo.pause();}catch(e){}
+      try{if(navigator.audioSession)navigator.audioSession.type='auto';}catch(e){}
+    },atraso||0);
+  }
+  function bip(freq,ms,vol,atraso){
+    if(!cfg.sound)return;
+    var a=ctxSom();if(!a)return;
+    try{
+      var t=a.currentTime+(atraso||0),d=ms/1000,o=a.createOscillator(),g=a.createGain();
+      o.type='sine';o.frequency.value=freq;
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.015);g.gain.setValueAtTime(vol,t+d-0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+      o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+0.03);
+    }catch(e){}
+  }
+  function somTroca(t){
+    if(t==='work')bip(1047,220,0.6);          /* rest or get ready is over: go */
+    else if(t==='rest')bip(659,220,0.6);      /* exercise is over: rest */
+    else if(t==='prep')bip(784,180,0.5);
+    else{bip(1047,200,0.6);bip(1047,200,0.6,0.32);}
+    try{if(navigator.vibrate)navigator.vibrate(t==='done'?[200,100,200,100,400]:250);}catch(e){}
+  }
+  function travarTela(){
+    try{if(navigator.wakeLock&&navigator.wakeLock.request)navigator.wakeLock.request('screen').then(function(l){trava=l;},function(){});}catch(e){}
+  }
+  function soltarTela(){try{if(trava)trava.release();}catch(e){}trava=null;}
+
+  function terminar(){
+    clearInterval(relogio);relogio=null;estado='done';soltarTela();somTroca('done');desligarSom(2000);pintar();
+  }
+  function tick(){
+    if(estado!=='run')return;
+    var agora=Date.now(),trocou=false;
+    while(agora>=fimEm){
+      i++;
+      if(i>=fases.length){i=fases.length-1;terminar();return;}
+      fimEm+=fases[i].d*1000;trocou=true;
+    }
+    if(trocou){ultimoSeg=-1;somTroca(fases[i].t);pintar();}
+    var seg=Math.ceil((fimEm-agora)/1000);
+    if(seg!==ultimoSeg){
+      ultimoSeg=seg;pintarTempo(seg);
+    }
+  }
+  function rodar(){clearInterval(relogio);relogio=setInterval(tick,100);travarTela();}
+  function comecar(){
+    montar();i=0;estado='run';ultimoSeg=-1;
+    fimEm=Date.now()+fases[0].d*1000;
+    ligarSom();somTroca(fases[0].t);pintar();rodar();
+  }
+  go.addEventListener('click',function(){
+    if(estado==='idle'||estado==='done'){comecar();}
+    else if(estado==='run'){restaMs=fimEm-Date.now();estado='pause';clearInterval(relogio);relogio=null;soltarTela();desligarSom(0);pintar();}
+    else{ligarSom();fimEm=Date.now()+restaMs;estado='run';ultimoSeg=-1;pintar();rodar();}
+  });
+  skip.addEventListener('click',function(){
+    if(estado!=='run'&&estado!=='pause')return;
+    if(estado==='run')ligarSom();
+    if(i+1>=fases.length){terminar();return;}
+    i++;ultimoSeg=-1;
+    if(estado==='run'){fimEm=Date.now()+fases[i].d*1000;somTroca(fases[i].t);}
+    else restaMs=fases[i].d*1000;
+    pintar();
+  });
+  reset.addEventListener('click',function(){
+    clearInterval(relogio);relogio=null;soltarTela();desligarSom(0);estado='idle';i=0;montar();pintar();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.step button'),function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-k'),lim=LIM[k],v=cfg[k]+parseInt(b.getAttribute('data-d'),10)*lim[2];
+      cfg[k]=Math.max(lim[0],Math.min(lim[1],v));
+      salvar();estado='idle';i=0;montar();pintarAjustes();pintar();
+    });
+  });
+  $('opt-som').addEventListener('change',function(){cfg.sound=this.checked;salvar();if(cfg.sound){ligarSom();bip(1047,220,0.6);if(estado!=='run')desligarSom(1500);}else desligarSom(0);});
+  $('opt-forte').addEventListener('change',function(){cfg.forte=this.checked;salvar();if(!cfg.forte)desligarSom(0);else if(estado==='run')ligarSom();});
+  $('beep-test').addEventListener('click',function(){var era=cfg.sound;cfg.sound=true;ligarSom();bip(1047,220,0.6);cfg.sound=era;if(estado!=='run')desligarSom(1500);});
+  $('opt-pt').addEventListener('change',function(){cfg.pt=this.checked;salvar();pintarAjustes();});
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible'&&estado==='run'){travarTela();tick();}
+  });
+
+  montar();pintarAjustes();pintar();
+})();
+</script>
+</body>
+</html>

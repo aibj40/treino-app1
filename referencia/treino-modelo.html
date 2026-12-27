@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full body workout 2x a week</title>
+<meta name="claude:search" content="Full body strength plan for two gym days a week, made for people over 40 who already do short HIIT sessions. Shows a sample week and two workouts of eight or nine classic gym exercises, with sets, reps, rest and tips, plus an animated stick figure for every movement. You tick off each exercise and use the rest timer. Written in English as a language study aid: each line has a smaller Portuguese translation that can be switched off, speaker buttons read the English aloud, and there is a gym vocabulary list. Playful blue design with large type.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{/* plan: single 720px column, light cards on a soft blue page, strong blue for actions, orange only for HIIT, green only for what is done; English large, Portuguese small and muted under it */
+--bg:#EAF2FB;--surface:#FFFFFF;--ink:#0B1F3A;--muted:#3F5A7A;--blue:#0066B1;--sky:#CFE6FB;--line:#C5DAF0;--ok:#157F56;--ok-ink:#FFFFFF;--heat:#C2410C;--heat-ink:#FFFFFF;--btn:#0066B1;--btn-ink:#FFFFFF;--hero:#0A3D78;--hero-ink:#FFFFFF;--hero-soft:#CFE6FB;
+--display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#071426;--surface:#0F2342;--ink:#EAF2FC;--muted:#A9BEDA;--blue:#6DB6FF;--sky:#173A66;--line:#24426B;--ok:#4AD39B;--ok-ink:#062A1C;--heat:#FF9A5C;--heat-ink:#3A1500;--btn:#1C69D4;--btn-ink:#FFFFFF;--hero:#12305C}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#071426;--surface:#0F2342;--ink:#EAF2FC;--muted:#A9BEDA;--blue:#6DB6FF;--sky:#173A66;--line:#24426B;--ok:#4AD39B;--ok-ink:#062A1C;--heat:#FF9A5C;--heat-ink:#3A1500;--btn:#1C69D4;--btn-ink:#FFFFFF;--hero:#12305C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--body)}
+main{max-width:720px;margin:0 auto;padding:18px 18px 130px;display:flex;flex-direction:column;gap:34px}
+section{display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:30px}
+p{margin:0}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+.sub{color:var(--muted);font-size:18px}
+.tr{display:block;font:400 15px/1.35 var(--body);color:var(--muted)}
+p.tr{margin-top:-8px}
+.sem-pt .tr{display:none}
+.ouvir{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;margin:-5px 0 -5px 8px;padding:0;vertical-align:middle;border:0;border-radius:50%;background:var(--sky);color:var(--blue)}
+.ouvir svg{width:19px;height:19px}
+.ouvir.tocando{background:var(--btn);color:var(--btn-ink)}
+.sem-voz .ouvir{display:none}
+:focus-visible{outline:3px solid var(--heat);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--hero);color:var(--hero-ink);border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;gap:16px}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:var(--hero-soft);opacity:.14}
+.halter{position:absolute;right:16px;top:18px;width:92px;color:var(--hero-soft);transform:rotate(-20deg);animation:sobe 2.4s ease-in-out infinite;z-index:1}
+@keyframes sobe{50%{transform:rotate(-20deg) translateY(-8px)}}
+.hero .tr{color:var(--hero-soft)}
+.olho{font:600 17px/1.3 var(--display);color:var(--hero-soft);max-width:calc(100% - 112px)}
+.hero h1{font-size:clamp(38px,10.5vw,56px);max-width:13ch}
+.lead{font-size:20px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{border:2px solid var(--hero-soft);border-radius:99px;padding:5px 14px;font-weight:700;font-size:16px}
+.pulos{display:flex;flex-wrap:wrap;gap:10px}
+.pulos a{flex:1 1 130px;text-align:center;background:var(--hero-ink);color:var(--hero);font:600 20px/1.2 var(--display);padding:12px 10px;border-radius:16px;text-decoration:none}
+.pulos a .tr{color:var(--hero);opacity:.75}
+</style>
+<header class="hero">
+  <svg class="halter" viewBox="0 0 120 60" aria-hidden="true">
+    <rect x="34" y="26" width="52" height="8" rx="4" fill="currentColor"/>
+    <rect x="20" y="10" width="14" height="40" rx="5" fill="currentColor"/>
+    <rect x="86" y="10" width="14" height="40" rx="5" fill="currentColor"/>
+    <rect x="8" y="18" width="10" height="24" rx="4" fill="currentColor" opacity=".7"/>
+    <rect x="102" y="18" width="10" height="24" rx="4" fill="currentColor" opacity=".7"/>
+  </svg>
+  <p class="olho">For 40+ already doing 20-minute HIIT<small class="tr" lang="pt-BR">Para quem tem 40+ e já faz HIIT de 20 minutos</small></p>
+  <h1>Full body twice a week</h1>
+  <p class="tr" lang="pt-BR">Corpo todo, duas vezes por semana</p>
+  <p class="lead">Two gym workouts that train the whole body and fit between your HIIT sessions.</p>
+  <p class="tr" lang="pt-BR">Dois treinos de academia que trabalham o corpo todo e encaixam entre os seus HIITs.</p>
+  <ul class="chips">
+    <li>2 gym days</li>
+    <li>8 exercises per workout</li>
+    <li>about 50 minutes</li>
+    <li>whole body</li>
+  </ul>
+  <p class="tr" lang="pt-BR">2 dias de academia · 8 exercícios por treino · uns 50 minutos · corpo todo</p>
+  <nav class="pulos" aria-label="Jump to">
+    <a href="#workout-a">Workout A<small class="tr" lang="pt-BR">Treino A</small></a>
+    <a href="#workout-b">Workout B<small class="tr" lang="pt-BR">Treino B</small></a>
+    <a href="#vocabulary">Vocabulary<small class="tr" lang="pt-BR">Vocabulário</small></a>
+  </nav>
+</header>
+
+<style>
+.ajustes{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:16px 18px;gap:12px}
+.chave{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;cursor:pointer}
+.chave input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--btn)}
+.chave span{display:flex;flex-direction:column;line-height:1.2}
+.ajustes .ouvir{margin-left:2px;margin-right:2px}
+#voz-off[hidden],#voz-on[hidden]{display:none}
+.teste{align-self:flex-start;min-height:52px;padding:6px 18px;border-radius:14px;border:2px solid var(--btn);background:var(--surface);color:var(--blue);font-weight:700;font-size:18px;line-height:1.15;text-align:left}
+.teste .tr{color:inherit;opacity:.8;font-size:14px}
+</style>
+<section class="ajustes" aria-label="Study options">
+  <label class="chave"><input type="checkbox" id="opt-pt" checked><span>Portuguese translation<small class="tr" lang="pt-BR">tradução em português, em letra menor</small></span></label>
+  <label class="chave"><input type="checkbox" id="opt-slow"><span>Slow voice<small class="tr" lang="pt-BR">voz mais devagar</small></span></label>
+  <label class="chave"><input type="checkbox" id="opt-forte" checked><span>Beep in silent mode<small class="tr" lang="pt-BR">bipe mesmo com o iPhone no silencioso; pausa outras músicas enquanto o descanso corre</small></span></label>
+  <button class="teste" type="button" id="beep-test">Test beep<small class="tr" lang="pt-BR">testar o bipe</small></button>
+  <p class="sub">A short beep sounds when your rest is over. No sound in the test? Raise the volume.<small class="tr" lang="pt-BR">Um bipe curto toca quando o descanso acaba. Não saiu som no teste? Aumente o volume.</small></p>
+  <p class="sub" id="voz-on">Tap the speaker <span class="ouvir" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span> next to an English line to hear it.<small class="tr" lang="pt-BR">Toque no alto-falante ao lado de uma frase em inglês para ouvir a pronúncia.</small></p>
+  <p class="sub" id="voz-off" hidden>Listening is not available in this view. Open the page in your browser to hear the words.<small class="tr" lang="pt-BR">O áudio não está disponível aqui. Abra a página no navegador para ouvir as palavras.</small></p>
+</section>
+
+<style>
+.trilha{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;position:relative}
+.trilha::before{content:"";position:absolute;left:27px;top:24px;bottom:24px;width:4px;border-radius:4px;background:var(--line)}
+.dia{position:relative;display:flex;align-items:center;gap:14px}
+.d{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:600 18px var(--display);background:var(--surface);color:var(--ink);border:3px solid var(--line)}
+.dia div{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:10px 16px}
+.dia b{font-size:19px}
+.dia small{font-size:16px;color:var(--muted)}
+.dia .tr{font-size:15px}
+.gym .d{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.gym div{border-color:var(--btn)}
+.hiit .d{background:var(--heat);color:var(--heat-ink);border-color:var(--heat)}
+.leve .d{background:var(--sky);border-color:var(--sky)}
+.avisos{list-style:none;margin:0;padding:16px 18px;display:flex;flex-direction:column;gap:12px;background:var(--sky);border-radius:20px}
+.avisos li{font-size:18px}
+.avisos .ouvir{background:var(--surface)}
+</style>
+<section aria-labelledby="h-week">
+  <h2 id="h-week">Your week<small class="tr" lang="pt-BR">Sua semana</small></h2>
+  <p class="sub">Example with HIIT 3 times a week. Swap the days if you need to, just don't do A and B back to back.</p>
+  <p class="tr" lang="pt-BR">Exemplo com HIIT 3 vezes na semana. Pode trocar os dias, só não emende o A no B.</p>
+  <ol class="trilha">
+    <li class="dia hiit"><span class="d">Mon</span><div><b>HIIT</b><small>20 minutes</small><small class="tr" lang="pt-BR">Segunda: HIIT, 20 minutos</small></div></li>
+    <li class="dia gym"><span class="d">Tue</span><div><b>Gym · Workout A</b><small>whole body, about 50 min</small><small class="tr" lang="pt-BR">Terça: academia, Treino A, corpo todo, uns 50 min</small></div></li>
+    <li class="dia hiit"><span class="d">Wed</span><div><b>HIIT</b><small>20 minutes</small><small class="tr" lang="pt-BR">Quarta: HIIT, 20 minutos</small></div></li>
+    <li class="dia leve"><span class="d">Thu</span><div><b>Easy day</b><small>a walk or a day off</small><small class="tr" lang="pt-BR">Quinta: dia leve, caminhada ou folga</small></div></li>
+    <li class="dia gym"><span class="d">Fri</span><div><b>Gym · Workout B</b><small>whole body, about 50 min</small><small class="tr" lang="pt-BR">Sexta: academia, Treino B, corpo todo, uns 50 min</small></div></li>
+    <li class="dia hiit"><span class="d">Sat</span><div><b>HIIT</b><small>20 minutes</small><small class="tr" lang="pt-BR">Sábado: HIIT, 20 minutos</small></div></li>
+    <li class="dia"><span class="d">Sun</span><div><b>Rest</b><small>this is when muscle grows</small><small class="tr" lang="pt-BR">Domingo: descanso, é quando o músculo cresce</small></div></li>
+  </ol>
+  <ul class="avisos">
+    <li><span data-say="48 hours between A and B. That is the minimum the same muscle needs to recover."><b>48 hours between A and B.</b> That is the minimum the same muscle needs to recover.</span><small class="tr" lang="pt-BR">48 horas entre o A e o B. É o mínimo que o mesmo músculo precisa para se recuperar.</small></li>
+    <li><span data-say="Hit 3 times a week is enough. More is not better."><b>HIIT 3 times a week is enough.</b> More is not better.</span><small class="tr" lang="pt-BR">HIIT 3 vezes por semana já basta. Mais não é melhor.</small></li>
+    <li><span data-say="Gym and hit on different days whenever you can. Same day? Keep at least 2 hours between them."><b>Gym and HIIT on different days</b> whenever you can. Same day? Keep at least 2 hours between them.</span><small class="tr" lang="pt-BR">Academia e HIIT em dias diferentes sempre que der. Caiu no mesmo dia? Deixe pelo menos 2 horas entre os dois.</small></li>
+  </ul>
+</section>
+
+<style>
+.regras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.regras li{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.regras i{font:700 34px/1 var(--display);font-style:normal;color:var(--blue)}
+.regras b{font:600 21px/1.2 var(--display)}
+.regras span{font-size:17px}
+</style>
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">Three rules of the game<small class="tr" lang="pt-BR">Três regras do jogo</small></h2>
+  <ol class="regras">
+    <li><i>1</i><b data-say>Warm up for 5 minutes</b><span data-say>Easy treadmill or bike, then one very light set of the first exercise.</span><small class="tr" lang="pt-BR">Aqueça 5 minutos: esteira ou bike leve e uma série bem leve do primeiro exercício.</small></li>
+    <li><i>2</i><b data-say>Stop with 2 reps in reserve</b><span data-say>End each set feeling you could do 2 more reps. No need to train to failure.</span><small class="tr" lang="pt-BR">Pare com 2 repetições na reserva: termine a série sentindo que faria mais 2. Não precisa ir até a falha.</small></li>
+    <li><i>3</i><b data-say>Consistency beats perfection</b><span data-say>Whole body twice a week, every week, beats the perfect plan.</span><small class="tr" lang="pt-BR">Constância ganha de perfeição: corpo todo 2 vezes por semana, toda semana, vale mais que o plano perfeito.</small></li>
+  </ol>
+  <p class="sub">In each exercise, the little figure shows the movement from start to finish. Rest is 75 seconds on phases 1 to 3 and 45 seconds on the others.</p>
+  <p class="tr" lang="pt-BR">Em cada exercício, o bonequinho mostra o movimento do começo ao fim. O descanso é de 75 segundos nas fases 1 a 3 e de 45 segundos nas outras.</p>
+</section>
+
+<style>
+.treino{scroll-margin-top:12px}
+.t-head{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.t-nome{display:flex;align-items:center;gap:14px}
+.letra{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--btn);color:var(--btn-ink);font:700 40px var(--display)}
+.t-nome p{color:var(--muted);font-size:18px}
+.placar{display:flex;align-items:center;gap:12px}
+.placar output{flex:none;font:600 18px var(--display);font-variant-numeric:tabular-nums}
+.barra{flex:1;height:14px;border-radius:99px;background:var(--sky);overflow:hidden}
+.barra i{display:block;height:100%;width:0;border-radius:99px;background:var(--ok);transition:width .3s}
+.fim{background:var(--ok);color:var(--ok-ink);border-radius:18px;padding:14px 16px;font:600 20px/1.3 var(--display)}
+.fim[hidden]{display:none}
+.fim .tr{color:inherit;opacity:.85}
+.recomeco{align-self:flex-start;min-height:52px;padding:6px 16px;border-radius:14px;border:2px solid var(--line);background:none;color:var(--muted);font-weight:700;font-size:16px;text-align:left}
+.ex{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.ex.done{border-color:var(--ok)}
+.ex-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.fase{font:600 16px var(--display);background:var(--btn);color:var(--btn-ink);padding:3px 13px;border-radius:99px}
+.fase.bonus{background:none;color:var(--heat);box-shadow:inset 0 0 0 2px var(--heat)}
+.alvo{font-size:16px;font-weight:700;color:var(--muted)}
+.ex h3{font-size:25px}
+.ilu{display:block;width:100%;height:clamp(180px,52vw,250px);background:var(--bg);border-radius:18px;--k:1}
+.ilu path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ilu .chao{stroke:var(--muted);stroke-width:3px;opacity:.3}
+.ilu .eq{stroke:var(--muted);stroke-width:calc(5.5px*var(--k));opacity:.5}
+.ilu .eqt{stroke:var(--muted);stroke-width:calc(3.5px*var(--k));opacity:.5}
+.ilu .eqf{fill:var(--muted);opacity:.5}
+.ilu .mv{stroke:var(--muted);stroke-width:calc(3px*var(--k))}
+.ilu .plat{stroke:var(--muted);stroke-width:calc(6px*var(--k))}
+.ilu .corpo{stroke:var(--blue);stroke-width:calc(7.5px*var(--k))}
+.ilu .cabeca{fill:var(--blue)}
+.ilu .peso,.ilu .pega{fill:var(--ink)}
+.ilu .pesoL{stroke:var(--ink);stroke-width:calc(9px*var(--k))}
+.ilu .ghost{display:none;opacity:.28}
+@media (prefers-reduced-motion:reduce){.ilu .ghost{display:block}}
+.dose{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+.dose b{font:700 28px var(--display);color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dose span{font-size:17px;color:var(--muted)}
+.dica{font-size:18px}
+.ex-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn-rest,.feito{min-height:58px;border-radius:16px;font-weight:700;font-size:17px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px}
+.btn-rest{flex:1.6 1 160px;background:var(--sky);color:var(--ink);border:2px solid var(--sky)}
+.feito{flex:1 1 100px;background:var(--bg);border:2px solid var(--line);cursor:pointer}
+.feito input{width:24px;height:24px;margin:0;accent-color:var(--ok)}
+.ex.done .feito{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
+.btn-rest span,.feito span,.recomeco span{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.btn-rest .tr,.feito .tr,.recomeco .tr{color:inherit;opacity:.8;font-size:14px}
+</style>
+<section class="treino" id="workout-a" aria-labelledby="h-a">
+  <div class="t-head">
+    <div class="t-nome"><span class="letra" aria-hidden="true">A</span><div><h2 id="h-a">Workout A</h2><p>Leg press, bench press, pulldown and arms</p><small class="tr" lang="pt-BR">Treino A · leg press, supino, puxada e braços</small></div></div>
+    <div class="placar"><div class="barra"><i></i></div><output>0 of 8 done</output></div>
+    <p class="tr placar-pt" lang="pt-BR">0 de 8 feitos</p>
+    <p class="fim" hidden>Workout A done. Now water, good food and sleep.<small class="tr" lang="pt-BR">Treino A fechado. Agora é água, comida boa e sono.</small></p>
+    <button class="recomeco" type="button"><span>Restart Workout A<small class="tr" lang="pt-BR">recomeçar o Treino A</small></span></button>
+  </div>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 1</span><span class="alvo" data-say>Quads and glutes</span></div>
+    <p class="tr" lang="pt-BR">Fase 1 · Coxas e glúteos</p>
+    <h3 data-say>Leg press</h3>
+    <p class="tr" lang="pt-BR">Leg press 45°</p>
+    <!--ilu:a1-->
+    <p class="dose"><b data-say="3 sets of 10 to 12 reps. Rest 75 seconds.">3 x 10 to 12</b><span>rest 75 sec</span></p>
+    <p class="tr" lang="pt-BR">3 séries de 10 a 12 repetições, descanso de 75 s</p>
+    <p class="dica" data-say>Lower the platform only as far as your lower back stays flat on the pad. At the top, don't lock your knees.</p>
+    <p class="tr" lang="pt-BR">Desça a plataforma só até onde a lombar continua colada no apoio. Lá em cima, não trave os joelhos.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="75"><span>Rest 75 sec<small class="tr" lang="pt-BR">descansar 75 s</small></span></button><label class="feito"><input type="checkbox" id="a1"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 2</span><span class="alvo" data-say>Chest, shoulders and triceps</span></div>
+    <p class="tr" lang="pt-BR">Fase 2 · Peito, ombros e tríceps</p>
+    <h3 data-say>Dumbbell bench press</h3>
+    <p class="tr" lang="pt-BR">Supino reto com halteres</p>
+    <!--ilu:a2-->
+    <p class="dose"><b data-say="3 sets of 8 to 12 reps. Rest 75 seconds.">3 x 8 to 12</b><span>rest 75 sec</span></p>
+    <p class="tr" lang="pt-BR">3 séries de 8 a 12 repetições, descanso de 75 s</p>
+    <p class="dica" data-say>Elbows about 45 degrees from your torso. Lower for 2 seconds, then press up strong.</p>
+    <p class="tr" lang="pt-BR">Cotovelos a uns 45 graus do tronco. Desça em 2 segundos e suba firme.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="75"><span>Rest 75 sec<small class="tr" lang="pt-BR">descansar 75 s</small></span></button><label class="feito"><input type="checkbox" id="a2"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 3</span><span class="alvo" data-say>Back and biceps</span></div>
+    <p class="tr" lang="pt-BR">Fase 3 · Costas e bíceps</p>
+    <h3 data-say>Close-grip lat pulldown</h3>
+    <p class="tr" lang="pt-BR">Puxada alta com triângulo</p>
+    <!--ilu:a3-->
+    <p class="dose"><b data-say="3 sets of 10 to 12 reps. Rest 75 seconds.">3 x 10 to 12</b><span>rest 75 sec</span></p>
+    <p class="tr" lang="pt-BR">3 séries de 10 a 12 repetições, descanso de 75 s</p>
+    <p class="dica" data-say>Use the V-bar handle, palms facing each other. Pull it to your upper chest with your elbows close to your sides.</p>
+    <p class="tr" lang="pt-BR">Use o triângulo, palmas viradas uma para a outra. Puxe até o alto do peito, com os cotovelos perto do corpo.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="75"><span>Rest 75 sec<small class="tr" lang="pt-BR">descansar 75 s</small></span></button><label class="feito"><input type="checkbox" id="a3"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 4</span><span class="alvo" data-say>Hamstrings</span></div>
+    <p class="tr" lang="pt-BR">Fase 4 · Posterior de coxa</p>
+    <h3 data-say>Lying leg curl</h3>
+    <p class="tr" lang="pt-BR">Mesa flexora</p>
+    <!--ilu:a4-->
+    <p class="dose"><b data-say="3 sets of 10 to 12 reps. Rest 45 seconds.">3 x 10 to 12</b><span>rest 45 sec</span></p>
+    <p class="tr" lang="pt-BR">3 séries de 10 a 12 repetições, descanso de 45 s</p>
+    <p class="dica" data-say>Curl up fast, lower slowly. Keep your hips on the pad the whole time.</p>
+    <p class="tr" lang="pt-BR">Sobe rápido, volta devagar. Quadril colado no apoio o tempo todo.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="45"><span>Rest 45 sec<small class="tr" lang="pt-BR">descansar 45 s</small></span></button><label class="feito"><input type="checkbox" id="a4"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 5</span><span class="alvo" data-say>Shoulders</span></div>
+    <p class="tr" lang="pt-BR">Fase 5 · Ombros</p>
+    <h3 data-say>Seated dumbbell shoulder press</h3>
+    <p class="tr" lang="pt-BR">Desenvolvimento com halteres, sentado</p>
+    <!--ilu:a5-->
+    <p class="dose"><b data-say="2 sets of 10 to 12 reps. Rest 45 seconds.">2 x 10 to 12</b><span>rest 45 sec</span></p>
+    <p class="tr" lang="pt-BR">2 séries de 10 a 12 repetições, descanso de 45 s</p>
+    <p class="dica" data-say>Back against the backrest, abs tight, no arching.</p>
+    <p class="tr" lang="pt-BR">Costas no encosto, abdômen firme, sem arquear.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="45"><span>Rest 45 sec<small class="tr" lang="pt-BR">descansar 45 s</small></span></button><label class="feito"><input type="checkbox" id="a5"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 6</span><span class="alvo" data-say>Biceps</span></div>
+    <p class="tr" lang="pt-BR">Fase 6 · Bíceps</p>
+    <h3 data-say>Barbell curl</h3>
+    <p class="tr" lang="pt-BR">Rosca direta</p>
+    <!--ilu:a7-->
+    <p class="dose"><b data-say="3 sets of 10 to 12 reps. Rest 45 seconds.">3 x 10 to 12</b><span>rest 45 sec</span></p>
+    <p class="tr" lang="pt-BR">3 séries de 10 a 12 repetições, descanso de 45 s</p>
+    <p class="dica" data-say>Elbows glued to your sides. Curl the bar up without swinging your body, then lower it slowly.</p>
+    <p class="tr" lang="pt-BR">Cotovelos colados no corpo. Suba a barra sem balançar o tronco e desça devagar.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="45"><span>Rest 45 sec<small class="tr" lang="pt-BR">descansar 45 s</small></span></button><label class="feito"><input type="checkbox" id="a7"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 7</span><span class="alvo" data-say>Triceps</span></div>
+    <p class="tr" lang="pt-BR">Fase 7 · Tríceps</p>
+    <h3 data-say>Triceps rope pushdown</h3>
+    <p class="tr" lang="pt-BR">Tríceps na corda</p>
+    <!--ilu:a8-->
+    <p class="dose"><b data-say="3 sets of 10 to 12 reps. Rest 45 seconds.">3 x 10 to 12</b><span>rest 45 sec</span></p>
+    <p class="tr" lang="pt-BR">3 séries de 10 a 12 repetições, descanso de 45 s</p>
+    <p class="dica" data-say>Elbows fixed at your sides. Push the rope down until your arms are straight, then come back up under control.</p>
+    <p class="tr" lang="pt-BR">Cotovelos parados ao lado do corpo. Empurre a corda até esticar os braços e volte controlando.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="45"><span>Rest 45 sec<small class="tr" lang="pt-BR">descansar 45 s</small></span></button><label class="feito"><input type="checkbox" id="a8"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 8</span><span class="alvo" data-say>Abs</span></div>
+    <p class="tr" lang="pt-BR">Fase 8 · Abdômen</p>
+    <h3 data-say>Front plank</h3>
+    <p class="tr" lang="pt-BR">Prancha frontal</p>
+    <!--ilu:a6-->
+    <p class="dose"><b data-say="2 sets of 30 to 45 seconds. Rest 45 seconds.">2 x 30 to 45 sec</b><span>rest 45 sec</span></p>
+    <p class="tr" lang="pt-BR">2 séries de 30 a 45 segundos, descanso de 45 s</p>
+    <p class="dica" data-say>Body in a straight line. Squeeze your glutes and abs, and keep breathing.</p>
+    <p class="tr" lang="pt-BR">Corpo em linha reta. Aperte glúteos e abdômen, e continue respirando.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="45"><span>Rest 45 sec<small class="tr" lang="pt-BR">descansar 45 s</small></span></button><label class="feito"><input type="checkbox" id="a6"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+</section>
+
+<section class="treino" id="workout-b" aria-labelledby="h-b">
+  <div class="t-head">
+    <div class="t-nome"><span class="letra" aria-hidden="true">B</span><div><h2 id="h-b">Workout B</h2><p>Squat, pulldown, incline press and arms</p><small class="tr" lang="pt-BR">Treino B · agachamento, puxada, supino inclinado e braços</small></div></div>
+    <div class="placar"><div class="barra"><i></i></div><output>0 of 9 done</output></div>
+    <p class="tr placar-pt" lang="pt-BR">0 de 9 feitos</p>
+    <p class="fim" hidden>Workout B done. Gym week complete.<small class="tr" lang="pt-BR">Treino B fechado. Semana de academia completa.</small></p>
+    <button class="recomeco" type="button"><span>Restart Workout B<small class="tr" lang="pt-BR">recomeçar o Treino B</small></span></button>
+  </div>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 1</span><span class="alvo" data-say>Quads and glutes</span></div>
+    <p class="tr" lang="pt-BR">Fase 1 · Coxas e glúteos</p>
+    <h3 data-say>Hack squat</h3>
+    <p class="tr" lang="pt-BR">Agachamento no hack</p>
+    <!--ilu:b3-->
+    <p class="dose"><b data-say="3 sets of 10 to 12 reps. Rest 75 seconds.">3 x 10 to 12</b><span>rest 75 sec</span></p>
+    <p class="tr" lang="pt-BR">3 séries de 10 a 12 repetições, descanso de 75 s</p>
+    <p class="dica" data-say>Back and hips flat against the pad, feet shoulder-width apart on the platform. Lower until your thighs are about parallel, then push up without locking your knees.</p>
+    <p class="tr" lang="pt-BR">Costas e quadril colados no encosto, pés na largura dos ombros na plataforma. Desça até as coxas ficarem quase paralelas e suba sem travar os joelhos.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="75"><span>Rest 75 sec<small class="tr" lang="pt-BR">descansar 75 s</small></span></button><label class="feito"><input type="checkbox" id="b3"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 2</span><span class="alvo" data-say>Back and biceps</span></div>
+    <p class="tr" lang="pt-BR">Fase 2 · Costas e bíceps</p>
+    <h3 data-say>Lat pulldown</h3>
+    <p class="tr" lang="pt-BR">Puxada alta pela frente</p>
+    <!--ilu:b2-->
+    <p class="dose"><b data-say="3 sets of 10 to 12 reps. Rest 75 seconds.">3 x 10 to 12</b><span>rest 75 sec</span></p>
+    <p class="tr" lang="pt-BR">3 séries de 10 a 12 repetições, descanso de 75 s</p>
+    <p class="dica" data-say>Pull the bar to your upper chest without swinging your body back.</p>
+    <p class="tr" lang="pt-BR">Puxe a barra até o alto do peito, sem jogar o corpo para trás.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="75"><span>Rest 75 sec<small class="tr" lang="pt-BR">descansar 75 s</small></span></button><label class="feito"><input type="checkbox" id="b2"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 3</span><span class="alvo" data-say>Upper chest, shoulders and triceps</span></div>
+    <p class="tr" lang="pt-BR">Fase 3 · Peito alto, ombros e tríceps</p>
+    <h3 data-say>Incline machine press</h3>
+    <p class="tr" lang="pt-BR">Supino inclinado na máquina</p>
+    <!--ilu:b4-->
+    <p class="dose"><b data-say="3 sets of 8 to 12 reps. Rest 75 seconds.">3 x 8 to 12</b><span>rest 75 sec</span></p>
+    <p class="tr" lang="pt-BR">3 séries de 8 a 12 repetições, descanso de 75 s</p>
+    <p class="dica" data-say>Set the seat so the handles line up with your chest. Machine taken? Push-ups do the job.</p>
+    <p class="tr" lang="pt-BR">Ajuste o banco para as pegas ficarem na linha do peito. Máquina ocupada? Flexão de braço resolve.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="75"><span>Rest 75 sec<small class="tr" lang="pt-BR">descansar 75 s</small></span></button><label class="feito"><input type="checkbox" id="b4"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 4</span><span class="alvo" data-say>Hamstrings</span></div>
+    <p class="tr" lang="pt-BR">Fase 4 · Posterior de coxa</p>
+    <h3 data-say>Seated leg curl</h3>
+    <p class="tr" lang="pt-BR">Cadeira flexora</p>
+    <!--ilu:b1-->
+    <p class="dose"><b data-say="3 sets of 10 to 12 reps. Rest 45 seconds.">3 x 10 to 12</b><span>rest 45 sec</span></p>
+    <p class="tr" lang="pt-BR">3 séries de 10 a 12 repetições, descanso de 45 s</p>
+    <p class="dica" data-say>Back flat against the backrest, pad just above your knees. Curl as far as you can, hold 1 second, return slowly.</p>
+    <p class="tr" lang="pt-BR">Costas coladas no encosto, almofada logo acima dos joelhos. Dobre as pernas até onde der, segure 1 segundo e volte devagar.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="45"><span>Rest 45 sec<small class="tr" lang="pt-BR">descansar 45 s</small></span></button><label class="feito"><input type="checkbox" id="b1"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 5</span><span class="alvo" data-say>Shoulders</span></div>
+    <p class="tr" lang="pt-BR">Fase 5 · Ombros</p>
+    <h3 data-say>Lateral raise</h3>
+    <p class="tr" lang="pt-BR">Elevação lateral</p>
+    <!--ilu:b5-->
+    <p class="dose"><b data-say="2 sets of 12 to 15 reps. Rest 45 seconds.">2 x 12 to 15</b><span>rest 45 sec</span></p>
+    <p class="tr" lang="pt-BR">2 séries de 12 a 15 repetições, descanso de 45 s</p>
+    <p class="dica" data-say>Light dumbbells. Raise your arms out to the sides up to shoulder height, elbows slightly bent, and lower slowly.</p>
+    <p class="tr" lang="pt-BR">Halteres leves. Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados, e desça devagar.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="45"><span>Rest 45 sec<small class="tr" lang="pt-BR">descansar 45 s</small></span></button><label class="feito"><input type="checkbox" id="b5"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 6</span><span class="alvo" data-say>Biceps</span></div>
+    <p class="tr" lang="pt-BR">Fase 6 · Bíceps</p>
+    <h3 data-say>Alternating dumbbell curl</h3>
+    <p class="tr" lang="pt-BR">Rosca alternada com halteres</p>
+    <!--ilu:b8-->
+    <p class="dose"><b data-say="3 sets of 10 to 12 reps per arm. Rest 45 seconds.">3 x 10 to 12</b><span>per arm, rest 45 sec</span></p>
+    <p class="tr" lang="pt-BR">3 séries de 10 a 12 repetições por braço, descanso de 45 s</p>
+    <p class="dica" data-say>One arm at a time. Turn your palm up as you curl and keep your elbow still.</p>
+    <p class="tr" lang="pt-BR">Um braço de cada vez. Vire a palma para cima enquanto sobe e mantenha o cotovelo parado.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="45"><span>Rest 45 sec<small class="tr" lang="pt-BR">descansar 45 s</small></span></button><label class="feito"><input type="checkbox" id="b8"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 7</span><span class="alvo" data-say>Triceps</span></div>
+    <p class="tr" lang="pt-BR">Fase 7 · Tríceps</p>
+    <h3 data-say>Triceps pushdown</h3>
+    <p class="tr" lang="pt-BR">Tríceps na polia com barra</p>
+    <!--ilu:b9-->
+    <p class="dose"><b data-say="3 sets of 10 to 12 reps. Rest 45 seconds.">3 x 10 to 12</b><span>rest 45 sec</span></p>
+    <p class="tr" lang="pt-BR">3 séries de 10 a 12 repetições, descanso de 45 s</p>
+    <p class="dica" data-say>Same movement as the rope, now with the straight bar. Elbows at your sides, push down until your arms are straight.</p>
+    <p class="tr" lang="pt-BR">Mesmo movimento da corda, agora com a barra reta. Cotovelos ao lado do corpo, empurre até esticar os braços.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="45"><span>Rest 45 sec<small class="tr" lang="pt-BR">descansar 45 s</small></span></button><label class="feito"><input type="checkbox" id="b9"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase">Phase 8</span><span class="alvo" data-say>Abs</span></div>
+    <p class="tr" lang="pt-BR">Fase 8 · Abdômen</p>
+    <h3 data-say>Crunch</h3>
+    <p class="tr" lang="pt-BR">Abdominal supra</p>
+    <!--ilu:b7-->
+    <p class="dose"><b data-say="2 sets of 15 to 20 reps. Rest 45 seconds.">2 x 15 to 20</b><span>rest 45 sec</span></p>
+    <p class="tr" lang="pt-BR">2 séries de 15 a 20 repetições, descanso de 45 s</p>
+    <p class="dica" data-say>Lie on your back, knees bent, feet on the floor. Lift only your shoulders off the floor. Your lower back stays down.</p>
+    <p class="tr" lang="pt-BR">Deitado de costas, joelhos dobrados, pés no chão. Tire só os ombros do chão. A lombar fica apoiada.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="45"><span>Rest 45 sec<small class="tr" lang="pt-BR">descansar 45 s</small></span></button><label class="feito"><input type="checkbox" id="b7"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-top"><span class="fase bonus">Bonus</span><span class="alvo" data-say>Calves</span></div>
+    <p class="tr" lang="pt-BR">Bônus · Panturrilhas</p>
+    <h3 data-say>Standing calf raise</h3>
+    <p class="tr" lang="pt-BR">Panturrilha em pé</p>
+    <!--ilu:b6-->
+    <p class="dose"><b data-say="2 sets of 12 to 15 reps. Rest 45 seconds.">2 x 12 to 15</b><span>rest 45 sec</span></p>
+    <p class="tr" lang="pt-BR">2 séries de 12 a 15 repetições, descanso de 45 s</p>
+    <p class="dica" data-say>All the way up, hold 1 second at the top, lower slowly. Short on time? Skip it.</p>
+    <p class="tr" lang="pt-BR">Sobe tudo, segura 1 segundo lá em cima e desce devagar. Faltou tempo? Pode pular.</p>
+    <div class="ex-acts"><button class="btn-rest" type="button" data-rest="45"><span>Rest 45 sec<small class="tr" lang="pt-BR">descansar 45 s</small></span></button><label class="feito"><input type="checkbox" id="b6"><span>Done<small class="tr" lang="pt-BR">feito</small></span></label></div>
+  </article>
+</section>
+
+<style>
+.degraus{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.degraus li{background:var(--surface);border:2px solid var(--line);border-left:10px solid var(--btn);border-radius:20px;padding:14px 18px;display:flex;flex-direction:column;gap:4px}
+.degraus b{font:600 21px/1.2 var(--display);color:var(--blue)}
+.degraus span{font-size:18px}
+</style>
+<section aria-labelledby="h-levelup">
+  <h2 id="h-levelup">How to level up<small class="tr" lang="pt-BR">Como subir de nível</small></h2>
+  <ol class="degraus">
+    <li><b>Weeks 1 and 2</b><span data-say="Weeks 1 and 2. Only 2 sets per exercise, light weight. The goal is to learn the movement.">Only 2 sets per exercise, light weight. The goal is to learn the movement.</span><small class="tr" lang="pt-BR">Semanas 1 e 2: só 2 séries por exercício, carga leve. O objetivo é aprender o movimento.</small></li>
+    <li><b>Weeks 3 to 6</b><span data-say="Weeks 3 to 6. Full sets, with a weight that leaves 2 reps in reserve.">Full sets, with a weight that leaves 2 reps in reserve.</span><small class="tr" lang="pt-BR">Semanas 3 a 6: séries completas, com carga que deixa 2 repetições na reserva.</small></li>
+    <li><b>Week 7 onward</b><span data-say="Week 7 onward. Hit the top of the rep range on every set? Add weight, the smallest jump your gym has.">Hit the top of the rep range on every set? Add weight, the smallest jump your gym has.</span><small class="tr" lang="pt-BR">Semana 7 em diante: bateu o topo das repetições em todas as séries? Suba a carga no menor passo que a academia tiver.</small></li>
+  </ol>
+  <p class="sub" data-say>With full sets, the big muscle groups and the arms get about 6 sets a week each. Want more muscle? Add a fourth set to phases 1 to 3.</p>
+  <p class="tr" lang="pt-BR">Com as séries completas, os grupos grandes e os braços recebem cerca de 6 séries por semana cada. Quer mais músculo? Some uma quarta série nas fases 1 a 3.</p>
+  <p class="sub" data-say>The big lifts of phases 1 to 3 get 75 seconds of rest so you can keep the weight up. Arms, shoulders and abs do fine with 45.</p>
+  <p class="tr" lang="pt-BR">Os exercícios grandes das fases 1 a 3 têm 75 segundos de descanso para você manter a carga. Braços, ombros e abdômen vão bem com 45.</p>
+</section>
+
+<style>
+#vocabulary{scroll-margin-top:12px}
+.grupo{font-size:22px;margin-top:6px}
+.vocab{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.vocab div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+.vocab dt{font:600 19px var(--display);color:var(--blue)}
+.vocab dd{margin:0;font-size:17px;color:var(--muted)}
+.frases{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.frases li{background:var(--sky);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.frases b{font-size:19px}
+.frases span{font-size:17px;color:var(--muted)}
+.frases .ouvir{background:var(--surface)}
+</style>
+<section id="vocabulary" aria-labelledby="h-vocab">
+  <h2 id="h-vocab">Gym vocabulary<small class="tr" lang="pt-BR">Vocabulário de academia</small></h2>
+  <p class="sub">English first, Portuguese beside it. Tap the speaker to hear each word.</p>
+  <p class="tr" lang="pt-BR">Inglês primeiro, português ao lado. Toque no alto-falante para ouvir cada palavra.</p>
+
+  <h3 class="grupo">Training words<small class="tr" lang="pt-BR">Palavras de treino</small></h3>
+  <dl class="vocab">
+    <div><dt data-say>workout</dt><dd lang="pt-BR">treino</dd></div>
+    <div><dt data-say>set</dt><dd lang="pt-BR">série</dd></div>
+    <div><dt data-say>rep</dt><dd lang="pt-BR">repetição</dd></div>
+    <div><dt data-say>rest</dt><dd lang="pt-BR">descanso</dd></div>
+    <div><dt data-say>warm-up</dt><dd lang="pt-BR">aquecimento</dd></div>
+    <div><dt data-say>weight, load</dt><dd lang="pt-BR">carga</dd></div>
+    <div><dt data-say>reps in reserve</dt><dd lang="pt-BR">repetições na reserva</dd></div>
+    <div><dt data-say>to failure</dt><dd lang="pt-BR">até a falha</dd></div>
+    <div><dt data-say>curl</dt><dd lang="pt-BR">rosca</dd></div>
+    <div><dt data-say>raise</dt><dd lang="pt-BR">elevação</dd></div>
+    <div><dt data-say>pushdown</dt><dd lang="pt-BR">empurrar para baixo, o tríceps na polia</dd></div>
+    <div><dt data-say>crunch</dt><dd lang="pt-BR">abdominal supra</dd></div>
+    <div><dt data-say>range of motion</dt><dd lang="pt-BR">amplitude do movimento</dd></div>
+    <div><dt data-say>grip</dt><dd lang="pt-BR">pegada</dd></div>
+  </dl>
+
+  <h3 class="grupo">Equipment<small class="tr" lang="pt-BR">Equipamentos</small></h3>
+  <dl class="vocab">
+    <div><dt data-say>dumbbell</dt><dd lang="pt-BR">halter</dd></div>
+    <div><dt data-say>barbell</dt><dd lang="pt-BR">barra</dd></div>
+    <div><dt data-say>cable machine</dt><dd lang="pt-BR">polia, crossover</dd></div>
+    <div><dt data-say>rope attachment</dt><dd lang="pt-BR">corda</dd></div>
+    <div><dt data-say>V-bar handle</dt><dd lang="pt-BR">triângulo</dd></div>
+    <div><dt data-say>straight bar</dt><dd lang="pt-BR">barra reta</dd></div>
+    <div><dt data-say>bench</dt><dd lang="pt-BR">banco</dd></div>
+    <div><dt data-say>backrest</dt><dd lang="pt-BR">encosto</dd></div>
+    <div><dt data-say>pad</dt><dd lang="pt-BR">almofada, apoio</dd></div>
+    <div><dt data-say>treadmill</dt><dd lang="pt-BR">esteira</dd></div>
+    <div><dt data-say>stationary bike</dt><dd lang="pt-BR">bicicleta ergométrica</dd></div>
+  </dl>
+
+  <h3 class="grupo">Muscles<small class="tr" lang="pt-BR">Músculos</small></h3>
+  <dl class="vocab">
+    <div><dt data-say>quads</dt><dd lang="pt-BR">quadríceps, frente da coxa</dd></div>
+    <div><dt data-say>hamstrings</dt><dd lang="pt-BR">posterior de coxa</dd></div>
+    <div><dt data-say>glutes</dt><dd lang="pt-BR">glúteos</dd></div>
+    <div><dt data-say>calves</dt><dd lang="pt-BR">panturrilhas</dd></div>
+    <div><dt data-say>chest, pecs</dt><dd lang="pt-BR">peito</dd></div>
+    <div><dt data-say>lats</dt><dd lang="pt-BR">dorsais</dd></div>
+    <div><dt data-say>shoulders, delts</dt><dd lang="pt-BR">ombros</dd></div>
+    <div><dt data-say>biceps</dt><dd lang="pt-BR">bíceps</dd></div>
+    <div><dt data-say>triceps</dt><dd lang="pt-BR">tríceps</dd></div>
+    <div><dt data-say>abs</dt><dd lang="pt-BR">abdômen</dd></div>
+    <div><dt data-say>lower back</dt><dd lang="pt-BR">lombar</dd></div>
+  </dl>
+
+  <h3 class="grupo">Handy phrases at the gym<small class="tr" lang="pt-BR">Frases úteis na academia</small></h3>
+  <ul class="frases">
+    <li><b data-say>How many sets do you have left?</b><span lang="pt-BR">Quantas séries faltam?</span></li>
+    <li><b data-say>Can I work in with you?</b><span lang="pt-BR">Posso revezar com você?</span></li>
+    <li><b data-say>Are you using this?</b><span lang="pt-BR">Você está usando isso?</span></li>
+    <li><b data-say>Can you spot me?</b><span lang="pt-BR">Pode me dar uma segurança nessa série?</span></li>
+  </ul>
+</section>
+
+<style>
+.cuidado{background:var(--sky);border-radius:20px;padding:16px 18px;font-size:18px}
+.cuidado .ouvir{background:var(--surface)}
+.fontes{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:16px;color:var(--muted)}
+.fontes a{font-weight:700;overflow-wrap:anywhere}
+</style>
+<section aria-labelledby="h-sources">
+  <h2 id="h-sources">Before you start<small class="tr" lang="pt-BR">Antes de começar</small></h2>
+  <p class="cuidado" data-say>Sharp pain, dizziness or chest tightness: stop right away. If it has been a while since your last check-up, talk to your doctor before pushing the intensity.</p>
+  <p class="tr" lang="pt-BR">Dor aguda, tontura ou aperto no peito: pare na hora. Se faz tempo que você não passa por um check-up, converse com seu médico antes de subir a intensidade.</p>
+  <h3>Where the recommendations come from<small class="tr" lang="pt-BR">De onde vêm as recomendações</small></h3>
+  <ul class="fontes">
+    <li><a href="https://www.who.int/initiatives/behealthy/physical-activity">WHO, physical activity</a>: strengthen the major muscle groups on 2 or more days a week.<small class="tr" lang="pt-BR">OMS: fortalecer os grandes grupos musculares em 2 ou mais dias por semana.</small></li>
+    <li><a href="https://acsm.org/resistance-training-guidelines-update-2026/">ACSM, 2026 Position Stand</a>: whole body at least twice a week, 2 to 3 sets per exercise, about 10 weekly sets per muscle group to gain muscle, no need to train to failure.<small class="tr" lang="pt-BR">ACSM 2026: corpo todo pelo menos 2 vezes por semana, 2 a 3 séries por exercício, cerca de 10 séries semanais por grupo para ganhar massa, sem precisar ir até a falha.</small></li>
+    <li><a href="https://www.unm.edu/~lkravitz/Article%20folder/frequency.html">ACSM 2014, cited by the University of New Mexico</a>: at least 48 hours between sessions for the same muscle group.<small class="tr" lang="pt-BR">ACSM 2014: pelo menos 48 horas entre sessões do mesmo grupo muscular.</small></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/19204579/">ACSM, 2009 Position Stand</a>: big muscle groups before small ones, multi-joint exercises before single-joint ones, and 1 to 2 minutes of rest in the 6 to 12 rep range.<small class="tr" lang="pt-BR">ACSM 2009: grupos grandes antes dos pequenos, exercícios multiarticulares antes dos de uma articulação só, e 1 a 2 minutos de descanso na faixa de 6 a 12 repetições.</small></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/39205815/">Meta-analysis on rest between sets, 2024</a>: a small muscle-gain edge for resting more than 60 seconds, and no clear extra gain beyond 90.<small class="tr" lang="pt-BR">Meta-análise de 2024: pequena vantagem de massa muscular para descansos acima de 60 segundos, sem ganho claro além de 90.</small></li>
+    <li><a href="https://www.the-scientist.com/extreme-exercise-carries-metabolic-consequences-study-68581">Swedish HIIT study, 2021, as reported by The Scientist</a>: 11 healthy adults did well with moderate weekly amounts of HIIT, and the heaviest week brought insulin resistance and worse mitochondrial function.<small class="tr" lang="pt-BR">Estudo sueco de 2021: 11 adultos saudáveis foram bem com doses semanais moderadas de HIIT, e a semana mais pesada trouxe resistência à insulina e piora das mitocôndrias.</small></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/29658408/">Meta-analysis on HIIT plus strength training</a>: same muscle gain and upper-body strength as lifting alone, slightly less lower-body strength.<small class="tr" lang="pt-BR">Meta-análise de HIIT com musculação: ganho de massa e força de braços igual ao da musculação sozinha, força de pernas um pouco menor.</small></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/33009197/">Seated versus lying leg curl study, 2021</a>: over 12 weeks, the hamstrings grew more on the seated leg curl than on the lying one.<small class="tr" lang="pt-BR">Estudo de 2021: em 12 semanas, o posterior de coxa cresceu mais na cadeira flexora do que na mesa flexora.</small></li>
+    <li><a href="https://www.nsctotal.com.br/entretenimento/8-aparelhos-de-musculacao-comuns-na-academia">Portal EdiCase, common gym machines in Brazil, 2024</a>: leg press, leg curl, leg extension, hack squat, cable pulley and bench press are on the list.<small class="tr" lang="pt-BR">Portal EdiCase, 2024: leg press, cadeira flexora, cadeira extensora, hack, polia e supino estão na lista de aparelhos comuns nas academias.</small></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/28704312/">Back squat versus hack squat study, 2019</a>: the hack squat supports the trunk, and the trunk muscles, lower back included, worked less than in the back squat.<small class="tr" lang="pt-BR">Estudo de 2019: o hack apoia o tronco, e os músculos do tronco, lombar incluída, trabalharam menos do que no agachamento com barra.</small></li>
+    <li><a href="https://link.springer.com/article/10.1007/s40279-021-01426-9">Sports Medicine meta-analysis, 2021</a>: in trained people, the strength loss only showed up when both kinds of training were done in the same session, not when they were more than 2 hours apart.<small class="tr" lang="pt-BR">Meta-análise de 2021: em pessoas treinadas, a perda de força só apareceu quando os dois treinos eram feitos na mesma sessão, e não com mais de 2 horas de intervalo.</small></li>
+  </ul>
+  <p class="sub">Exercise selection, rep ranges and rest times are this plan's design, built on those principles.</p>
+  <p class="tr" lang="pt-BR">A escolha dos exercícios, as repetições e os tempos de descanso são desenho deste plano, seguindo esses princípios.</p>
+</section>
+
+</main>
+
+<style>
+.timer{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:696px;margin:0 auto;overflow:hidden;background:var(--hero);color:var(--hero-ink);border-radius:22px;padding:16px 16px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 10px 30px rgba(4,20,45,.4)}
+.timer[hidden]{display:none}
+#t-bar{position:absolute;left:0;top:0;width:100%;height:6px;background:var(--hero-soft);transform-origin:left;transition:transform .25s linear}
+.t-info{display:flex;flex-direction:column;line-height:1.1}
+#t-label{font-size:16px;font-weight:700;color:var(--hero-soft)}
+.timer .tr{color:var(--hero-soft);font-size:14px}
+#t-time{font:700 42px/1.05 var(--display);font-variant-numeric:tabular-nums}
+.t-acts{display:flex;gap:8px}
+.t-acts button{min-height:54px;padding:0 16px;border-radius:14px;border:2px solid var(--hero-soft);background:none;color:inherit;font-weight:700;font-size:18px;white-space:nowrap;line-height:1.15}
+.t-acts .tr{color:inherit;opacity:.8}
+.timer.zerou{background:var(--ok);color:var(--ok-ink)}
+.timer.zerou #t-label,.timer.zerou .tr{color:inherit}
+.timer.zerou .t-acts button{border-color:currentColor}
+.confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.aviso{position:fixed;left:12px;right:12px;top:12px;z-index:45;max-width:696px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;font-weight:700;font-size:17px;line-height:1.35;box-shadow:0 8px 24px rgba(4,20,45,.35)}
+.aviso[hidden]{display:none}
+.aviso .tr{color:inherit;opacity:.85}
+</style>
+<p class="aviso" id="voz-aviso" role="status" hidden><span id="voz-aviso-en"></span><small class="tr" id="voz-aviso-pt" lang="pt-BR"></small></p>
+<div class="timer" id="timer" hidden>
+  <i id="t-bar"></i>
+  <div class="t-info"><span id="t-label">Rest</span><small class="tr" id="t-label-pt" lang="pt-BR">descanso</small><strong id="t-time" role="timer">0:00</strong></div>
+  <div class="t-acts"><button type="button" id="t-more">+15 sec</button><button type="button" id="t-stop">Stop<small class="tr" lang="pt-BR">parar</small></button></div>
+</div>
+
+<script>
+(function(){
+  var KEY='fullbody2x-v1',PKEY='fullbody2x-prefs';
+  function hoje(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+  var feitos={};
+  try{var salvo=JSON.parse(localStorage.getItem(KEY)||'null');if(salvo&&salvo.dia===hoje()&&salvo.feitos)feitos=salvo.feitos;}catch(e){}
+  function salvar(){try{localStorage.setItem(KEY,JSON.stringify({dia:hoje(),feitos:feitos}));}catch(e){}}
+
+  /* study options: Portuguese lines on or off, slow voice */
+  var prefs={pt:true,slow:false,forte:true};
+  try{var pp=JSON.parse(localStorage.getItem(PKEY)||'null');if(pp){prefs.pt=pp.pt!==false;prefs.slow=!!pp.slow;prefs.forte=pp.forte!==false;}}catch(e){}
+  var optPt=document.getElementById('opt-pt'),optSlow=document.getElementById('opt-slow'),optForte=document.getElementById('opt-forte');
+  function aplicarPrefs(){document.body.classList.toggle('sem-pt',!prefs.pt);optPt.checked=prefs.pt;optSlow.checked=prefs.slow;optForte.checked=prefs.forte;}
+  function salvarPrefs(){try{localStorage.setItem(PKEY,JSON.stringify(prefs));}catch(e){}}
+  optPt.addEventListener('change',function(){prefs.pt=optPt.checked;aplicarPrefs();salvarPrefs();});
+  optSlow.addEventListener('change',function(){prefs.slow=optSlow.checked;salvarPrefs();});
+  optForte.addEventListener('change',function(){prefs.forte=optForte.checked;salvarPrefs();if(!prefs.forte)desligarSom(0);});
+  aplicarPrefs();
+
+  /* tick off exercises and keep score */
+  var treinos=document.querySelectorAll('.treino');
+  Array.prototype.forEach.call(treinos,function(sec){
+    var caixas=sec.querySelectorAll('.feito input');
+    var barra=sec.querySelector('.barra i'),placar=sec.querySelector('output'),placarPt=sec.querySelector('.placar-pt'),fim=sec.querySelector('.fim');
+    function pintar(festa){
+      var n=0;
+      Array.prototype.forEach.call(caixas,function(c){c.closest('.ex').classList.toggle('done',c.checked);if(c.checked)n++;});
+      placar.textContent=n+' of '+caixas.length+' done';
+      placarPt.textContent=n+' de '+caixas.length+' feitos';
+      barra.style.width=(100*n/caixas.length)+'%';
+      var completo=n===caixas.length;
+      if(completo&&fim.hidden&&festa)confete();
+      fim.hidden=!completo;
+    }
+    Array.prototype.forEach.call(caixas,function(c){
+      c.checked=!!feitos[c.id];
+      c.addEventListener('change',function(){if(c.checked)feitos[c.id]=1;else delete feitos[c.id];salvar();pintar(true);});
+    });
+    sec.querySelector('.recomeco').addEventListener('click',function(){
+      Array.prototype.forEach.call(caixas,function(c){c.checked=false;delete feitos[c.id];});
+      salvar();pintar(false);
+    });
+    pintar(false);
+  });
+
+  /* rest timer */
+  var caixa=document.getElementById('timer'),tempo=document.getElementById('t-time'),rotulo=document.getElementById('t-label'),rotuloPt=document.getElementById('t-label-pt'),faixa=document.getElementById('t-bar');
+  var fimEm=0,total=0,relogio=null,some=null;
+  function fmt(s){var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
+
+  /* sound: one short beep when rest is over. An iPhone in silent mode mutes page sounds, so the "silent mode" option moves them to the media channel: a playback audio session plus a silent track that plays while the rest runs */
+  var SIL='data:audio/mpeg;base64,@@SIL@@';
+  var actx=null,mudo=null,desligaT=null;
+  function FORTE(){return prefs.forte;}
+  function ctxSom(){
+    try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;actx=actx||new AC();if(actx.state!=='running')actx.resume();return actx;}catch(e){return null;}
+  }
+  function ligarSom(){            /* always called from a tap */
+    clearTimeout(desligaT);
+    ctxSom();
+    if(!FORTE())return;
+    try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+    try{
+      if(!mudo){mudo=new Audio(SIL);mudo.loop=true;mudo.setAttribute('playsinline','');mudo.setAttribute('x-webkit-airplay','deny');}
+      var p=mudo.play();if(p&&p.catch)p.catch(function(){});
+    }catch(e){}
+  }
+  function desligarSom(atraso){
+    clearTimeout(desligaT);
+    desligaT=setTimeout(function(){
+      try{if(mudo)mudo.pause();}catch(e){}
+      try{if(navigator.audioSession)navigator.audioSession.type='auto';}catch(e){}
+    },atraso||0);
+  }
+  function bip(freq,ms,vol,atraso){
+    var a=ctxSom();if(!a)return;
+    try{
+      var t=a.currentTime+(atraso||0),d=ms/1000,o=a.createOscillator(),g=a.createGain();
+      o.type='sine';o.frequency.value=freq;
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.015);g.gain.setValueAtTime(vol,t+d-0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+      o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+0.03);
+    }catch(e){}
+  }
+  function desenhar(){
+    var resta=(fimEm-Date.now())/1000;
+    if(resta<=0){acabou();return;}
+    tempo.textContent=fmt(Math.ceil(resta));
+    faixa.style.transform='scaleX('+Math.min(1,resta/total)+')';
+  }
+  function comecar(seg){
+    clearInterval(relogio);clearTimeout(some);
+    total=seg;fimEm=Date.now()+seg*1000;
+    caixa.classList.remove('zerou');rotulo.textContent='Rest';rotuloPt.textContent='descanso';caixa.hidden=false;
+    ligarSom();desenhar();relogio=setInterval(desenhar,250);
+  }
+  function acabou(){
+    clearInterval(relogio);relogio=null;
+    bip(988,220,0.6);desligarSom(1500);
+    caixa.classList.add('zerou');rotulo.textContent='Rest is over';rotuloPt.textContent='acabou o descanso';tempo.textContent='Go!';faixa.style.transform='scaleX(0)';
+    try{if(navigator.vibrate)navigator.vibrate([200,100,200]);}catch(e){}
+    some=setTimeout(function(){caixa.hidden=true;},7000);
+  }
+  function parar(){clearInterval(relogio);relogio=null;clearTimeout(some);desligarSom(0);caixa.hidden=true;}
+  Array.prototype.forEach.call(document.querySelectorAll('.btn-rest'),function(b){
+    b.addEventListener('click',function(){comecar(parseInt(b.getAttribute('data-rest'),10)||45);});
+  });
+  document.getElementById('t-stop').addEventListener('click',parar);
+  document.getElementById('t-more').addEventListener('click',function(){
+    if(!relogio){comecar(15);return;}
+    fimEm+=15000;total+=15;ligarSom();desenhar();
+  });
+  document.getElementById('beep-test').addEventListener('click',function(){
+    ligarSom();bip(988,220,0.6);if(!relogio)desligarSom(1500);
+  });
+
+  /* listening: the Claude voice when this view offers it, the device's own English voice otherwise */
+  var synth=null;try{synth=window.speechSynthesis||null;}catch(e){}
+  var tts=null,ttsResolvido=false,falaSeq=0,botaoAtual=null;
+  var vozOn=document.getElementById('voz-on'),vozOff=document.getElementById('voz-off');
+  function mostrarVoz(){
+    var ok=!!(tts||synth);
+    document.body.classList.toggle('sem-voz',!ok);
+    vozOn.hidden=!ok;vozOff.hidden=ok||!ttsResolvido;
+  }
+  function soltar(seq){if(seq!==falaSeq)return;if(botaoAtual)botaoAtual.classList.remove('tocando');botaoAtual=null;}
+  function vozDoAparelho(){
+    var vs=[];try{vs=synth.getVoices()||[];}catch(e){}
+    var en=vs.filter(function(v){return /^en[-_]US/i.test(v.lang);});
+    var boas=en.filter(function(v){return /Samantha|Google US English|Aria|Jenny|Ava|Allison/i.test(v.name);});
+    return boas[0]||en[0]||null;
+  }
+  var avisoEl=document.getElementById('voz-aviso'),avisoT=null;
+  function avisar(en,pt){
+    document.getElementById('voz-aviso-en').textContent=en;document.getElementById('voz-aviso-pt').textContent=pt;
+    avisoEl.hidden=false;clearTimeout(avisoT);avisoT=setTimeout(function(){avisoEl.hidden=true;},8000);
+  }
+  /* when no voice could speak, say so on screen with the reason, so a silent tap is never a mystery */
+  function semSom(code){
+    var c=code?' ('+code+')':'';
+    if(code==='rate_limited')avisar('The voice needs a short break. Try again in a few seconds.','A voz precisa de uma pausa. Tente de novo em alguns segundos.');
+    else if(code==='not_granted')avisar('The voice is switched off for this page.','A voz está desligada para esta página.');
+    else if(code==='busy')avisar('The voice is busy right now. Try again in a moment.','A voz está ocupada agora. Tente de novo daqui a pouco.');
+    else avisar('No sound came out'+c+'. Check the volume and silent mode, or reload the page.','O som não saiu'+c+'. Confira o volume e o modo silencioso, ou recarregue a página.');
+  }
+  function falarNoAparelho(txt,seq,code){
+    if(!synth){soltar(seq);semSom(code);return;}
+    try{
+      synth.cancel();
+      var u=new SpeechSynthesisUtterance(txt);u.lang='en-US';
+      var v=vozDoAparelho();if(v)u.voice=v;
+      u.rate=prefs.slow?0.6:0.95;
+      u.onend=function(){soltar(seq);};
+      u.onerror=function(ev){
+        var atual=seq===falaSeq;soltar(seq);
+        var er=ev&&ev.error;if(atual&&er&&er!=='canceled'&&er!=='interrupted')semSom(er);
+      };
+      synth.speak(u);
+    }catch(e){soltar(seq);semSom(code);}
+  }
+  function calar(){
+    falaSeq++;
+    if(botaoAtual)botaoAtual.classList.remove('tocando');botaoAtual=null;
+    try{if(tts)tts.stop();}catch(e){}
+    try{if(synth)synth.cancel();}catch(e){}
+  }
+  function falar(txt,btn){
+    if(btn===botaoAtual){calar();return;}
+    if(botaoAtual)botaoAtual.classList.remove('tocando');
+    var seq=++falaSeq;
+    botaoAtual=btn;btn.classList.add('tocando');
+    if(tts){
+      try{if(synth)synth.cancel();}catch(e){}
+      var p;
+      try{p=tts.speak(txt,{language:'en',rate:prefs.slow?0.7:1});}catch(e){falarNoAparelho(txt,seq,'error');return;}
+      p.then(function(){soltar(seq);},function(err){
+        if(seq!==falaSeq)return;
+        var code=(err&&err.code)||'';
+        if(/stop|cancel|replace/.test(code)){soltar(seq);return;}
+        if(code==='not_granted'){tts=null;mostrarVoz();}
+        if(code==='busy'){soltar(seq);semSom(code);return;}
+        falarNoAparelho(txt,seq,code||'error');
+      });
+      return;
+    }
+    falarNoAparelho(txt,seq);
+  }
+  document.addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('button.ouvir'):null;
+    if(!b)return;
+    var el=b.parentNode,txt=el.getAttribute('data-say')||el.textContent||'';
+    txt=txt.replace(/\s+/g,' ').trim();
+    if(txt)falar(txt,b);
+  });
+  function pedirTts(){
+    if(tts||ttsResolvido)return;
+    try{
+      if(window.claude&&typeof window.claude.use==='function'){
+        window.claude.use('tts').then(function(t){ttsResolvido=true;if(t)tts=t;mostrarVoz();},function(){ttsResolvido=true;mostrarVoz();});
+      }
+    }catch(e){}
+  }
+  if(synth){try{synth.getVoices();}catch(e){}}
+  mostrarVoz();pedirTts();
+  window.addEventListener('load',function(){pedirTts();setTimeout(function(){if(!ttsResolvido&&!(window.claude&&window.claude.use)){ttsResolvido=true;mostrarVoz();}},4000);});
+
+  /* people who asked for less motion see the figure still, with the end pose faded in */
+  try{
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){
+      Array.prototype.forEach.call(document.querySelectorAll('svg.ilu'),function(s){if(s.pauseAnimations){s.pauseAnimations();s.setCurrentTime(0);}});
+    }
+  }catch(e){}
+
+  /* confetti when a workout is finished */
+  function confete(){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var c=document.createElement('canvas');c.className='confete';document.body.appendChild(c);
+    var w=c.width=window.innerWidth,h=c.height=window.innerHeight,ctx=c.getContext('2d');
+    var cores=['#0066B1','#81C4FF','#1C69D4','#F97316','#4AD39B'],ps=[];
+    for(var i=0;i<110;i++)ps.push({x:w/2,y:h*0.4,vx:(Math.random()-0.5)*14,vy:-Math.random()*12-3,s:7+Math.random()*7,c:cores[i%cores.length],r:Math.random()*6});
+    var t0=performance.now();
+    (function quadro(t){
+      ctx.clearRect(0,0,w,h);
+      ps.forEach(function(p){p.vy+=0.34;p.x+=p.vx;p.y+=p.vy;p.r+=0.2;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*0.6);ctx.restore();});
+      if(t-t0<2400)requestAnimationFrame(quadro);else c.remove();
+    })(t0);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F2F2F7; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; padding: 28px 20px 0; display: flex; flex-direction: column; gap: 12px">
+  <header style="display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px">
+    <h1 style="margin: 0; font-size: 34px; line-height: 1.15; font-weight: 700">Timer</h1>
+    <div style="font-size: 15px; color: #5B5B66">Contador de tempo</div>
+  </header>
+
+  <section style="background: #FFFFFF; border-radius: 24px; padding: 20px 20px 10px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 15px; font-weight: 600; color: #0066B1; background: #E6F0FA; border-radius: 999px; padding: 4px 12px">Default</span>
+      <span style="font-size: 18px; font-weight: 600; color: #33333B">Total 5:10</span>
+    </div>
+    <div>
+      <h2 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700">Warm-up 5 min</h2>
+      <div style="font-size: 15px; color: #5B5B66; margin-top: 2px">Aquecimento</div>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <div style="flex: 1 1 0; min-width: 0; background: #F2F2F7; border-radius: 14px; padding: 8px 10px">
+        <div style="white-space: nowrap; font-size: 20px; font-weight: 700; font-family: ui-rounded, 'SF Pro Rounded', -apple-system, Inter, system-ui, sans-serif">10 s</div>
+        <div style="white-space: nowrap; font-size: 15px; color: #5B5B66">Ready</div>
+      </div>
+      <div style="flex: 1.5 1 0; min-width: 0; background: #F2F2F7; border-radius: 14px; padding: 8px 10px">
+        <div style="white-space: nowrap; font-size: 20px; font-weight: 700; font-family: ui-rounded, 'SF Pro Rounded', -apple-system, Inter, system-ui, sans-serif">5 × 50 s</div>
+        <div style="white-space: nowrap; font-size: 15px; color: #5B5B66">Exercise</div>
+      </div>
+      <div style="flex: 1 1 0; min-width: 0; background: #F2F2F7; border-radius: 14px; padding: 8px 10px">
+        <div style="white-space: nowrap; font-size: 20px; font-weight: 700; font-family: ui-rounded, 'SF Pro Rounded', -apple-system, Inter, system-ui, sans-serif">10 s</div>
+        <div style="white-space: nowrap; font-size: 15px; color: #5B5B66">Rest</div>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column">
+      <a href="TimerRun.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 16px; background: #0066B1; color: #FFFFFF; font-size: 18px; font-weight: 600">Start</a>
+      <a href="TimerEdit.dc.html" style="display: flex; align-items: center; justify-content: center; height: 48px; color: #0066B1; font-size: 18px; font-weight: 600">Edit</a>
+    </div>
+  </section>
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 6px 4px 0">
+    <span style="font-size: 18px; font-weight: 600">My timers</span>
+    <span style="font-size: 15px; color: #5B5B66">Meus contadores</span>
+  </div>
+
+  <section style="background: #FFFFFF; border-radius: 24px; padding: 4px 12px 4px 20px; display: flex; flex-direction: column">
+    <a href="TimerEdit.dc.html" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 68px; border-bottom: 1px solid #E3E3E8">
+      <span><span style="display: block; font-size: 18px; font-weight: 600">HIIT 20 min</span><span style="display: block; font-size: 15px; color: #5B5B66">Example · set your intervals</span></span>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A9AA6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+    <a href="TimerEdit.dc.html" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 68px">
+      <span><span style="display: block; font-size: 18px; font-weight: 600">Stretching 8 min</span><span style="display: block; font-size: 15px; color: #5B5B66">8 × 45 s · rest 15 s</span></span>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A9AA6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+  </section>
+
+  <a href="TimerEdit.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 16px; background: #E6F0FA; color: #0066B1; font-size: 18px; font-weight: 600"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>New timer</a>
+
+  <nav aria-label="Tabs" style="position: absolute; left: 16px; right: 16px; bottom: 20px; height: 68px; box-sizing: border-box; padding: 6px; border-radius: 34px; background: rgba(255,255,255,.9); border: 1px solid #E3E3E8; box-shadow: 0 6px 24px rgba(17,17,20,.08); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 28px; color: #5B5B66; font-size: 15px; font-weight: 600"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M8 3v4M16 3v4M4 10h16"></path></svg>Today</a>
+    <a href="Timer.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 28px; background: #E6F0FA; color: #0066B1; font-size: 15px; font-weight: 600"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 13V9M9 2h6"></path></svg>Timer</a>
+    <a href="History.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 28px; color: #5B5B66; font-size: 15px; font-weight: 600"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg>History</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 28px; color: #5B5B66; font-size: 15px; font-weight: 600"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"></path><circle cx="15" cy="7" r="3"></circle><circle cx="9" cy="17" r="3"></circle></svg>Settings</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

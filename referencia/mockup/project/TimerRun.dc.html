@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timer running</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0066B1; color: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; padding: 16px 20px 28px; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+    <a href="Timer.dc.html" aria-label="Close timer" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    <span style="font-size: 18px; font-weight: 600">Warm-up 5 min</span>
+    <span style="width: 44px"></span>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center">
+    <div style="font-size: 24px; font-weight: 700; letter-spacing: .08em">EXERCISE</div>
+    <div style="font-size: 15px; color: #D6E6F5; margin-top: 2px">Exercício</div>
+    <div style="font-size: 136px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 10px; font-family: ui-rounded, 'SF Pro Rounded', -apple-system, Inter, system-ui, sans-serif">0:37</div>
+
+    <div role="img" aria-label="Round 2 of 5" style="display: grid; grid-template-columns: repeat(5, 48px); gap: 8px; margin-top: 24px">
+      <span style="height: 8px; border-radius: 4px; background: #FFFFFF"></span>
+      <span style="height: 8px; border-radius: 4px; background: rgba(255,255,255,.3); overflow: hidden; display: flex"><span style="width: 26%; background: #FFFFFF"></span></span>
+      <span style="height: 8px; border-radius: 4px; background: rgba(255,255,255,.3)"></span>
+      <span style="height: 8px; border-radius: 4px; background: rgba(255,255,255,.3)"></span>
+      <span style="height: 8px; border-radius: 4px; background: rgba(255,255,255,.3)"></span>
+    </div>
+    <div style="font-size: 24px; font-weight: 600; margin-top: 16px">Round 2 of 5</div>
+    <div style="font-size: 15px; color: #D6E6F5; margin-top: 2px">Série 2 de 5</div>
+
+    <div style="align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; text-align: left">
+      <div style="background: rgba(255,255,255,.14); border-radius: 18px; padding: 12px 16px">
+        <div style="font-size: 15px; color: #D6E6F5">Next</div>
+        <div style="font-size: 22px; font-weight: 700">Rest 10 s</div>
+      </div>
+      <div style="background: rgba(255,255,255,.14); border-radius: 18px; padding: 12px 16px">
+        <div style="font-size: 15px; color: #D6E6F5">Time left</div>
+        <div style="font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums">3:47</div>
+      </div>
+    </div>
+  </main>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <button type="button" style="height: 64px; border-radius: 20px; border: 0; background: #FFFFFF; color: #0066B1; font-family: inherit; font-size: 20px; font-weight: 700; cursor: pointer">Pause</button>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <button type="button" style="height: 56px; border-radius: 16px; border: 0; background: rgba(255,255,255,.16); color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Skip</button>
+      <button type="button" style="height: 56px; border-radius: 16px; border: 0; background: rgba(255,255,255,.16); color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Reset</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

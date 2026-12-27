@@ -1,0 +1,348 @@
+# Treino: app de iPhone
+
+Brief para o Claude Code. Este documento descreve o que construir, em que ordem e com quais regras. Os arquivos da pasta `referencia/` mostram o que já existe em versão web e servem de base para o conteúdo e o visual.
+
+## 1. Objetivo
+
+Um aplicativo de iPhone, de uso pessoal, para guiar a musculação de 3 dias por semana e o HIIT, com:
+
+- treino do dia escolhido automaticamente (A, B ou C);
+- rodízio automático dos exercícios de tempos em tempos, sempre dentro de uma lista de exercícios clássicos e fáceis;
+- cronômetro de descanso com bipe;
+- contador de tempo próprio, com o aquecimento padrão do dono do app e presets personalizáveis;
+- histórico de cargas, repetições e sessões;
+- ligação com o app Saúde da Apple, e por ele com o Oura.
+
+Critério que manda em todas as decisões: **simplicidade para não desanimar**. Na dúvida, a opção mais simples de usar ganha.
+
+## 2. Quem usa
+
+- Um único usuário, 40+, que treina sozinho em academia comum no Brasil.
+- Usa só o iPhone. Não tem Mac, então o build é sempre na nuvem.
+- Letras grandes sempre.
+- Sem exercícios de lombar, sem exercícios da moda e sem movimentos complexos.
+- Sem remada: puxadas por cima.
+- Está aprendendo o vocabulário de academia em inglês.
+
+## 3. Plataforma
+
+- App nativo de iPhone. Página web não serve, porque só app nativo acessa o Saúde (HealthKit).
+- Sem Mac, o caminho sugerido é **Expo (React Native, TypeScript) com build na nuvem (EAS Build)** e instalação pelo TestFlight. Confirme na documentação atual antes de fixar bibliotecas e versões.
+- Sugestões a validar: acesso ao HealthKit por biblioteca com config plugin para Expo, banco local em SQLite, áudio com sessão de reprodução configurável, fala em inglês para a pronúncia, tela sempre ligada durante o treino.
+- Uso pessoal: não precisa de login, servidor, nem publicação na App Store. TestFlight basta.
+
+Decisões já tomadas no código:
+
+- Expo SDK 58 com Expo Router e TypeScript. Rotas em `src/app/`.
+- Barra de abas do sistema, com `expo-router/native-tabs`.
+- Som com `expo-audio`, vibração com `expo-haptics`, tela ligada com `expo-keep-awake`.
+- Presets, ajustes e sessões guardados com `AsyncStorage`. Na Etapa 4, o histórico de séries passa para SQLite.
+- Lógica do contador isolada em `src/lib/timer.ts`, sem React, com testes em `tests/`.
+- Identificador do app: `com.fullbodyabc.treino`. Depois do primeiro envio à Apple ele não muda mais.
+
+## 4. O que só o dono do app pode fazer
+
+Conduza estes passos um a um, em linguagem simples, e espere a confirmação de cada um:
+
+1. Repositório no GitHub com este projeto.
+2. Conta gratuita no Expo.
+3. Primeiro build e envio ao TestFlight, por um destes caminhos:
+   - **Expo Launch, pelo navegador.** Abrir `https://launch.expo.dev/?github=` seguido do endereço do repositório, entrar com a conta do Expo e com a conta de desenvolvedor da Apple e seguir até o TestFlight. Exige repositório público. Depois do primeiro build o repositório pode voltar a ser privado.
+   - **Pelo computador.** Na pasta do projeto, `npm install` e depois `npx eas-cli@latest build --platform ios --auto-submit`. O login da Apple é pedido no próprio terminal.
+4. No iPhone: instalar pelo TestFlight. Quando a Etapa 6 chegar, aceitar as permissões do Saúde e, no app do Oura, ligar a integração com o Apple Health, incluindo a importação de treinos.
+
+Nunca peça senha da Apple no chat. Para builds sem interação, use um token do Expo e a chave de API do App Store Connect guardados como segredos do ambiente, e confirme o procedimento na documentação atual do Expo.
+
+Atenção ao ambiente do Claude Code na nuvem: o acesso à rede vem limitado por padrão e os servidores do Expo ficam de fora. Para rodar builds a partir do ambiente, o dono do app precisa liberar esses endereços no acesso à rede do ambiente.
+
+## 5. Plano de treino
+
+### 5.1 Semana
+
+| Dia | Atividade |
+|---|---|
+| Segunda | Academia, Treino A |
+| Terça | HIIT, 20 min |
+| Quarta | Academia, Treino B |
+| Quinta | HIIT, 20 min |
+| Sexta | Academia, Treino C |
+| Sábado | HIIT, 20 min |
+| Domingo | Descanso |
+
+Regras:
+
+- Corpo todo nos três treinos, e não divisão por grupo muscular. Com 3 dias, uma divisão clássica treinaria cada músculo só 1 vez por semana, e a recomendação é pelo menos 2.
+- Pelo menos 48 horas entre dois treinos de academia.
+- Academia e HIIT em dias diferentes. Se cair no mesmo dia, pelo menos 2 horas entre os dois.
+- HIIT no máximo 3 vezes por semana.
+- A semana é uma sugestão. O app sempre oferece o próximo treino da sequência A, B, C, seja qual for o dia, e avisa se faltar tempo de descanso.
+
+### 5.2 Estrutura de cada treino
+
+Oito posições, nesta ordem, com cerca de 50 minutos no total:
+
+| Posição | Grupo | Séries x repetições | Descanso |
+|---|---|---|---|
+| 1 | Pernas, máquina de empurrar | 3 x 10 a 12 | 75 s |
+| 2 | Pernas, máquina isolada | 3 x 10 a 12 | 75 s |
+| 3 | Peito | 3 x 8 a 12 | 75 s |
+| 4 | Costas, puxada por cima | 3 x 10 a 12 | 75 s |
+| 5 | Ombros | 2 x 10 a 15 | 45 s |
+| 6 | Bíceps | 3 x 10 a 12 | 45 s |
+| 7 | Tríceps | 3 x 10 a 12 | 45 s |
+| 8 | Abdômen | 2 séries | 45 s |
+| Bônus | Panturrilha, opcional | 2 x 12 a 15 | 45 s |
+
+Esforço: terminar cada série com 2 repetições na reserva. Não precisa ir até a falha.
+
+### 5.3 Lista de exercícios por posição
+
+Só entram exercícios desta lista. Nome em inglês primeiro, português ao lado.
+
+| Posição | Lista para o rodízio |
+|---|---|
+| 1 Pernas, empurrar | Leg press (leg press 45°) · Hack squat (agachamento no hack) · Horizontal leg press (leg press horizontal) · Smith machine squat (agachamento no Smith) |
+| 2 Pernas, isolada | Lying leg curl (mesa flexora) · Leg extension (cadeira extensora) · Seated leg curl (cadeira flexora) |
+| 3 Peito | Dumbbell bench press (supino reto com halteres) · Incline machine press (supino inclinado na máquina) · Pec deck (voador) · Machine chest press (supino na máquina) |
+| 4 Costas | Lat pulldown (puxada alta pela frente) · Close-grip lat pulldown (puxada com triângulo) · Underhand lat pulldown (puxada com pegada supinada) · Machine pulldown (puxada na máquina articulada) |
+| 5 Ombros | Seated dumbbell shoulder press (desenvolvimento com halteres) · Lateral raise (elevação lateral) · Machine shoulder press (desenvolvimento na máquina) |
+| 6 Bíceps | Barbell curl (rosca direta) · Alternating dumbbell curl (rosca alternada) · Hammer curl (rosca martelo) · Machine preacher curl (rosca scott na máquina) |
+| 7 Tríceps | Triceps rope pushdown (tríceps na corda) · Triceps pushdown (tríceps na polia com barra) · Overhead dumbbell triceps extension (tríceps francês) · Machine triceps extension (tríceps na máquina) |
+| 8 Abdômen | Front plank (prancha frontal), 2 x 30 a 45 s · Crunch (abdominal supra), 2 x 15 a 20 · Machine crunch (abdominal na máquina), 2 x 12 a 15 |
+| Bônus | Standing calf raise (panturrilha em pé) · Calf press on the leg press (panturrilha no leg press) |
+
+Ponto de partida: em cada posição, o Treino A usa o 1º item da lista, o B o 2º e o C o 3º.
+
+Fora da lista, de propósito: stiff, levantamento terra, bom dia, extensão lombar, remadas, agachamento livre com barra, face pull, prancha lateral, exercícios com kettlebell e qualquer movimento olímpico.
+
+### 5.4 Rodízio automático
+
+- A cada 6 semanas (ajustável de 4 a 8), cada posição de cada treino avança um item na sua lista. O tipo de movimento continua o mesmo, só muda a variação.
+- O app avisa na primeira sessão depois da troca, mostra o que mudou e deixa adiar a troca de uma posição ou trocar manualmente a qualquer momento.
+- Regra de segurança da posição 2: em cada semana, pelo menos dois dos três treinos precisam ter um exercício de posterior de coxa (mesa ou cadeira flexora).
+- Quando um exercício volta ao rodízio, o app sugere a última carga usada nele.
+
+### 5.5 Progressão
+
+- Semanas 1 e 2 de um exercício novo: carga leve, foco no movimento.
+- Quando o usuário bate o topo da faixa de repetições em todas as séries, o app sugere subir a carga no menor passo disponível na próxima sessão.
+- Se não completar o mínimo da faixa em duas sessões seguidas, o app sugere voltar um passo de carga.
+
+### 5.6 Aquecimento e HIIT
+
+- Aquecimento da academia: usa o preset padrão do contador de tempo (seção 7), 10 s de preparação e 5 séries de 50 s de exercício com 10 s de descanso.
+- HIIT: sessão de 20 minutos, 3 vezes por semana, feita com um preset do mesmo contador e registrada no histórico.
+
+## 6. Ligação com o Saúde e com o Oura
+
+### 6.1 Saúde (HealthKit)
+
+Gravar:
+
+- cada treino de academia como treino de força, com início, fim e duração;
+- cada HIIT como treino intervalado de alta intensidade.
+
+Ler, só para exibir e dar contexto:
+
+- sono da última noite;
+- frequência cardíaca de repouso e, se houver, variabilidade;
+- frequência cardíaca durante o treino, se existir fonte;
+- peso.
+
+Pedir só as permissões realmente usadas, explicar cada uma em português simples e funcionar normalmente se o usuário negar.
+
+### 6.2 Oura
+
+- Caminho principal: pelo próprio Saúde. O Oura exporta sono e frequência cardíaca para o Saúde e importa do Saúde os treinos gravados por outros apps. Assim o treino feito no app aparece no Oura, e o sono medido pelo anel aparece no app, sem integração direta.
+- Cuidado conhecido: segundo o suporte do Oura, a importação pode falhar se os dois apps não forem abertos antes da meia-noite, ou se a Atualização em 2º Plano estiver desligada ou o Modo Pouca Energia ligado. O app deve lembrar o usuário de abrir o Oura no mesmo dia do treino.
+- Opcional, só numa etapa posterior e se o usuário pedir: API do Oura para mostrar a nota de prontidão. Hoje ela exige OAuth2, porque os tokens pessoais foram descontinuados em dezembro de 2025, além de assinatura ativa do Oura. Leia os termos de uso da API antes de propor qualquer coisa.
+
+### 6.3 Uso desses dados
+
+- Mostrar, na tela do dia, o sono da noite e a frequência de repouso ao lado do treino sugerido.
+- Nada de diagnóstico nem de alerta médico. No máximo uma sugestão leve, por exemplo "dormiu pouco, considere um treino mais leve", sempre opcional.
+
+## 7. Contador de tempo
+
+O contador é uma aba própria do app (Timer). Funciona sozinho, sem precisar iniciar um treino, e também aparece como primeiro passo de cada treino de academia.
+
+### 7.1 Padrão
+
+- Preset padrão, "Warm-up 5 min": 10 s de preparação, depois 5 séries de 50 s de exercício com 10 s de descanso. Total de 5:10.
+- É o que abre selecionado na primeira vez e o que o treino de academia usa no aquecimento.
+- Pode ser editado, mas não apagado, e tem a opção "Restore default" para voltar aos valores originais.
+
+### 7.2 Presets personalizados
+
+- Criar, duplicar, renomear, editar, apagar e reordenar presets.
+- Cada preset tem: nome, preparação (0 a 60 s), número de séries (1 a 30), tempo de exercício (5 s a 10 min), tempo de descanso (0 a 5 min) e a opção de pular o descanso depois da última série.
+- Ajuste com botões de mais e menos, em passos de 5 s, sem teclado. O tempo total aparece calculado enquanto o usuário edita.
+- Opção por preset "Counts as HIIT": ligada, a sessão concluída entra no histórico como HIIT e é gravada no Saúde como treino intervalado. Desligada, entra como aquecimento e não vai para o Saúde.
+- O app lembra o último preset usado, e o usuário escolhe qual preset o aquecimento da academia usa.
+- Já vem com um segundo preset de exemplo para o HIIT de 20 minutos. Os tempos desse preset devem ser confirmados com o dono do app antes de fixar.
+
+### 7.3 Tela do contador
+
+- Uma tela só: fase atual, tempo em números bem grandes, série atual ("Round 2 of 5"), tempo total restante e os botões Start ou Pause, Skip e Reset.
+- A cor da tela muda com a fase, para dar para ler de longe: preparação, exercício e descanso.
+- Bipe e vibração a cada troca, conforme a seção 10.
+- A tela fica ligada durante a contagem. A contagem usa o relógio do sistema, para não atrasar se o app for para segundo plano.
+- Desejável, numa etapa posterior: contagem na tela bloqueada (Live Activity) e aviso sonoro com o app em segundo plano.
+
+Fora da primeira versão, só se o dono do app pedir: nome de exercício diferente para cada série e séries com tempos diferentes entre si.
+
+## 8. Histórico
+
+Guardar no aparelho, em banco local:
+
+- sessões: data, tipo (A, B, C, HIIT, aquecimento), início, fim, duração;
+- séries: exercício, carga em kg, repetições feitas, descanso usado;
+- rodízio: qual variação estava em cada posição em cada período.
+
+Telas:
+
+- lista das sessões por semana, com frequência semanal;
+- evolução de carga por exercício, em gráfico simples;
+- na tela do exercício, "da última vez: 3 x 12 com 40 kg".
+
+Exportar o histórico em CSV pelo compartilhamento do iPhone. Os dados não saem do aparelho sem ação do usuário.
+
+## 9. Interface
+
+Meta: parecer um app nativo de primeira linha, moderno, limpo e fácil de entender à primeira vista. Não é um site dentro de um app. O mockup das telas principais está em `referencia/mockup/project/` e é a referência visual. São seis telas: Today, Workout, History, Timer, Timer running e Edit timer. Os números, cargas e sessões que aparecem nelas são de exemplo, e o bonequinho da tela Workout é provisório. Se o dono do app pedir ajustes no mockup, vale a versão mais recente.
+
+### 9.1 Princípios
+
+1. Uma tela, uma tarefa, uma ação principal. O botão principal fica embaixo, ao alcance do polegar.
+2. O conteúdo manda. Fundo neutro, bastante respiro e nada de enfeite: sem gradientes pesados, sem sombras fortes, sem borda em tudo.
+3. Componentes nativos do iOS sempre que existirem (barra de abas, listas, folhas, seletores, botões). Assim o app herda o visual atual do sistema, o Liquid Glass, e continua atual quando o iOS mudar.
+4. Hierarquia por tamanho e peso da letra, e não por cor. O que importa na hora (tempo, carga, repetições) aparece em número grande.
+5. Poucas opções na tela e o resto nos ajustes. Campos já preenchidos com os valores da última vez.
+
+### 9.2 Padrão visual
+
+- Navegação: barra de abas inferior nativa, com 4 abas, rótulo de uma palavra e ícone SF Symbols: Today, Timer, History, Settings.
+- Letra: fonte do sistema (SF Pro), respeitando o tamanho de fonte do sistema (Dynamic Type). Corpo com no mínimo 18 pt, notas com no mínimo 15 pt, títulos grandes. Números do contador e das cargas em SF Pro Rounded, bem grandes.
+- Cor: uma única cor de destaque, azul, usada só em ação principal, seleção e progresso. Fundos e textos nas cores do sistema, em modo claro e escuro. Cores de fase só no contador: âmbar na preparação, azul no exercício, verde no descanso.
+- Cartões: poucos, com cantos arredondados e sem sombra forte. Listas nativas no histórico e nos ajustes.
+- Entrada de dados: carga e repetições com botões de mais e menos, o mínimo de digitação.
+- Movimento e toque: animações curtas e discretas, vibração leve ao concluir uma série e a cada troca de fase. Respeitar o ajuste Reduzir Movimento.
+- Acessibilidade: alvos de toque de no mínimo 44 pt, contraste alto e rótulos para o VoiceOver. Confirme os valores nas diretrizes atuais da Apple.
+- Telas vazias com uma frase de orientação e um botão, por exemplo no histórico sem sessões.
+- Rótulos das abas no maior tamanho que a barra nativa permitir.
+
+Valores usados no mockup, no modo claro. No modo escuro, derive das cores do sistema mantendo o mesmo contraste.
+
+| Item | Valor |
+|---|---|
+| Azul de destaque | `#0066B1`, com fundo suave `#E6F0FA` |
+| Fundo da tela e cartão | `#F2F2F7` e `#FFFFFF` |
+| Texto e texto de apoio | `#111114` e `#5B5B66` |
+| Linha divisória | `#E3E3E8` |
+| Descanso | verde `#1E7A46`, com fundo suave `#E3F4EA` |
+| Cantos | cartão 24, botão 16, botão de mais e menos 14 |
+| Alturas | botão principal 56, botão de mais e menos 44, barra de abas 68 |
+| Letra | título de tela 34, título de cartão 28, corpo 18, notas 15 |
+| Números | contador 136, descanso 36, cargas e tempos 22 |
+
+### 9.3 Referências de mercado
+
+Antes de entregar uma tela, compare com estes apps pela clareza, sem copiar:
+
+- Apple Fitness e Saúde: hierarquia, números grandes, uso contido de cor.
+- Strong: registro de série rápido e minimalista.
+- Hevy: registro de treino bem acabado, com descanso automático.
+- Oura: resumo do dia com poucos números bem escolhidos.
+
+### 9.4 Idioma e estudo
+
+- Inglês em destaque e a tradução em português em letra menor logo abaixo, com uma chave nos ajustes para esconder o português. Tudo que é texto de treino segue essa regra.
+- Áudio de pronúncia: botão de alto-falante ao lado de cada nome e dica em inglês, com opção de voz mais devagar.
+- Vocabulário de academia: tela com termos em inglês e português, com áudio.
+- Cada exercício tem um bonequinho animado mostrando o movimento. O gerador atual está em `referencia/gen_ilu.py` e produz SVG com dois quadros-chave por exercício. Reaproveite a lógica, desenhe os exercícios novos da lista e ajuste o traço ao visual novo: linha limpa em cor neutra, com a parte que se move na cor de destaque.
+
+### 9.5 Texto e escopo
+
+- Texto natural e direto. Nunca use travessão longo nos textos.
+- Este padrão vale para o app inteiro.
+
+## 10. Som
+
+- Um bipe curto quando o descanso acaba. No relógio de intervalos, um bipe curto a cada troca: agudo quando começa o exercício, grave quando começa o descanso.
+- O bipe precisa tocar mesmo com o iPhone no modo silencioso. Como app nativo, configure a sessão de áudio para isso e, de preferência, para tocar por cima da música de outros apps sem pausá-la. Ofereça um ajuste para escolher entre misturar com a música ou pausar a música.
+- Botão "Test beep" nos ajustes.
+- Vibração junto com o bipe.
+
+## 11. Arquivos de referência
+
+| Arquivo | O que é |
+|---|---|
+| `referencia/treino.html` | Página atual do treino, completa, como está em uso |
+| `referencia/treino-modelo.html` | Modelo da página, com os textos em inglês e português e o código dos cronômetros e da voz |
+| `referencia/relogio.html` | Relógio de intervalos do aquecimento |
+| `referencia/gen_ilu.py` | Gerador dos bonequinhos animados |
+| `referencia/build_page.py` | Script que monta a página a partir do modelo |
+| `referencia/mockup/project/` | Mockup das telas principais no visual novo: um arquivo `.dc.html` por tela (Main é a tela Today), com os estilos escritos em cada elemento. Abra como HTML para ler medidas, cores e textos |
+
+As páginas web são referência de conteúdo, textos e tempos, e não de visual. A referência visual é o mockup. O app novo não precisa reaproveitar o código web.
+
+## 12. Etapas de entrega
+
+Entregue uma etapa por vez e pare para o dono do app testar no iPhone antes de seguir.
+
+1. **Base.** Projeto criado, build na nuvem funcionando e app instalado pelo TestFlight, já com a barra de abas e o padrão visual da seção 9. Só passe adiante quando o app abrir no iPhone.
+2. **Contador.** Aba Timer com o preset padrão, presets personalizados, bipe e vibração, conforme a seção 7.
+3. **Treino.** Treinos A, B e C com a lista da seção 5, treino do dia automático, registro de carga e repetições, cronômetro de descanso com bipe.
+4. **Histórico.** Banco local, telas de histórico, sugestão de carga e exportação.
+5. **Rodízio.** Troca automática a cada 6 semanas, com aviso e ajuste manual.
+6. **Saúde e Oura.** Gravação dos treinos e leitura de sono e frequência cardíaca, conforme a seção 6.
+7. **Estudo.** Bonequinhos, áudio de pronúncia e vocabulário.
+
+Critérios de aceite de cada etapa: funciona no iPhone do dono do app, com letras grandes, sem travar e sem pedir nada que ele não entenda.
+
+## 13. Fontes das decisões
+
+- OMS, atividade física: https://www.who.int/initiatives/behealthy/physical-activity
+- ACSM, Position Stand de 2026 (todos os grandes grupos pelo menos 2 vezes por semana, cerca de 10 séries semanais por grupo, constância acima de complexidade): https://acsm.org/resistance-training-guidelines-update-2026/
+- ACSM, Position Stand de 2009 (ordem dos exercícios e descanso de 1 a 2 minutos): https://pubmed.ncbi.nlm.nih.gov/19204579/
+- Meta-análise de 2024 sobre descanso entre séries: https://pubmed.ncbi.nlm.nih.gov/39205815/
+- Meta-análise de 2021 sobre musculação com aeróbico: https://link.springer.com/article/10.1007/s40279-021-01426-9
+- Estudo sueco de 2021 sobre excesso de HIIT: https://www.the-scientist.com/extreme-exercise-carries-metabolic-consequences-study-68581
+- Aparelhos comuns nas academias do Brasil (Portal EdiCase, 2024): https://www.nsctotal.com.br/entretenimento/8-aparelhos-de-musculacao-comuns-na-academia
+- Apple, configuração do HealthKit: https://developer.apple.com/documentation/xcode/configuring-healthkit-access
+- Oura, integração com o Apple Health: https://support.ouraring.com/hc/en-us/articles/360025438734
+- Oura, autenticação da API: https://cloud.ouraring.com/docs/authentication
+- Expo, Apple Developer Program e build sem Mac: https://expo.dev/blog/apple-developer-program-explained-free-vs-paid
+- Apple, Human Interface Guidelines, barras de abas: https://developer.apple.com/design/human-interface-guidelines/tab-bars
+- Apple, novidades de design e Liquid Glass: https://developer.apple.com/design/whats-new
+- Expo Router, abas nativas com Liquid Glass: https://docs.expo.dev/router/advanced/native-tabs/
+- Comparativos de apps de treino em 2026 (Strong e Hevy): https://www.jefit.com/blog/best-workout-apps-for-2026-top-7-options-tested-and-reviewed e https://www.hevyapp.com/compare/strong/
+- Claude Code na nuvem e no celular: https://code.claude.com/docs/en/web-quickstart e https://code.claude.com/docs/en/mobile
+
+A escolha dos exercícios, as faixas de repetições e os tempos de descanso são desenho deste plano, apoiado nessas fontes. O app não substitui orientação médica nem a de um professor de educação física.
+
+## 14. Estado atual
+
+Atualizado em 27/12/2026.
+
+Feito e conferido fora do iPhone:
+
+- **Etapa 1.** Projeto, quatro abas nativas (Today, Timer, History, Settings), padrão visual da seção 9, ícone e configuração de build.
+- **Etapa 2.** Contador com o preset padrão, presets personalizados, tela de contagem por fase, bipe, vibração e registro das sessões concluídas na aba History.
+- **Checagens.** `npm run typecheck`, `npm test` (5 testes da lógica do contador), empacotamento para iOS com `npx expo export --platform ios`, geração do projeto nativo com `npx expo prebuild --platform ios --no-install`, e as telas e a contagem conferidas na versão web em tamanho de iPhone, nos modos claro e escuro.
+
+Ainda não validado, porque depende do primeiro build no iPhone:
+
+- aparência da barra de abas nativa e as margens de topo e de base das telas;
+- bipe com o iPhone no modo silencioso e por cima da música;
+- vibração e tela ligada durante a contagem;
+- fonte arredondada dos números.
+
+Pendências conhecidas:
+
+- O preset "HIIT 20 min" é só um exemplo (20 séries de 40 s com 20 s de descanso). Confirmar os tempos reais.
+- Não há contagem em segundo plano nem na tela bloqueada.
+- O Saúde (HealthKit) ainda não está configurado. Quando entrar, exige novo build.
+- A aba Today mostra o plano da semana e inicia o aquecimento. Os treinos A, B e C entram na Etapa 3.
+
+Próximo passo: validar o primeiro build no iPhone e seguir para a Etapa 3.
