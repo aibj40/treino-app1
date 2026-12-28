@@ -354,6 +354,7 @@ Build e entrega:
 - A primeira versão (Etapas 1 e 2) foi instalada pelo Expo Launch e abriu no iPhone do dono do app em 28/12/2026.
 - O Expo Launch só serve para a primeira instalação. As versões seguintes saem pelo Expo Workflows: o arquivo `.eas/workflows/build.yml` gera o build de iOS e envia ao TestFlight a cada envio de código ao ramo `main`. Isso exige o repositório ligado ao projeto no site do Expo.
 - Como cada envio ao `main` consome um build do plano do Expo, envie uma vez por etapa, e não a cada ajuste.
-- O `app.json` ainda não tem `extra.eas.projectId`. Se o build automático reclamar disso, peça ao dono do app o ID do projeto, que aparece na página do projeto em expo.dev.
+- O projeto no Expo é `@aibj40/treino`. O `app.json` leva o `owner` e o `extra.eas.projectId` dele, sem os quais o build automático para na etapa "Resolve build configuration".
+- Para ver por que um build falhou, o dono do app abre a página do workflow em expo.dev, toca no passo em vermelho e manda um print. Daqui só dá para ver, pelo GitHub, se o build começou, passou ou falhou.
 
 Próximo passo: confirmar que o build automático chega ao TestFlight e seguir para a Etapa 4.

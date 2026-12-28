@@ -39,6 +39,12 @@
     ],
     "experiments": {
       "reactCompiler": true
+    },
+    "owner": "aibj40",
+    "extra": {
+      "eas": {
+        "projectId": "7b6375f3-e0d9-4acd-9d32-dc12e62f7048"
+      }
     }
   }
 }
