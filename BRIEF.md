@@ -349,4 +349,11 @@ Pendências conhecidas:
 - O histórico ainda usa `AsyncStorage`. A passagem para SQLite, o gráfico por exercício, a sugestão de carga e a exportação são a Etapa 4.
 - O Saúde (HealthKit) ainda não está configurado. Quando entrar, exige novo build.
 
-Próximo passo: validar o build no iPhone e seguir para a Etapa 4.
+Build e entrega:
+
+- A primeira versão (Etapas 1 e 2) foi instalada pelo Expo Launch e abriu no iPhone do dono do app em 28/12/2026.
+- O Expo Launch só serve para a primeira instalação. As versões seguintes saem pelo Expo Workflows: o arquivo `.eas/workflows/build.yml` gera o build de iOS e envia ao TestFlight a cada envio de código ao ramo `main`. Isso exige o repositório ligado ao projeto no site do Expo.
+- Como cada envio ao `main` consome um build do plano do Expo, envie uma vez por etapa, e não a cada ajuste.
+- O `app.json` ainda não tem `extra.eas.projectId`. Se o build automático reclamar disso, peça ao dono do app o ID do projeto, que aparece na página do projeto em expo.dev.
+
+Próximo passo: confirmar que o build automático chega ao TestFlight e seguir para a Etapa 4.
