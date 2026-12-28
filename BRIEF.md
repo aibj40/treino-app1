@@ -38,7 +38,7 @@ Decisões já tomadas no código:
 - Som com `expo-audio`, vibração com `expo-haptics`, tela ligada com `expo-keep-awake`.
 - Presets, ajustes e sessões guardados com `AsyncStorage`. Na Etapa 4, o histórico de séries passa para SQLite.
 - Lógica do contador isolada em `src/lib/timer.ts`, sem React, com testes em `tests/`.
-- Identificador do app: `com.fullbodyabc.treino`. Depois do primeiro envio à Apple ele não muda mais.
+- Identificador do app: `com.aibj40.treino`. Foi o Expo Launch que o criou na primeira instalação, e é nele que ficam guardados o certificado e o perfil de assinatura. Ele não muda mais: com outro identificador o build automático não acha as credenciais.
 
 ## 4. O que só o dono do app pode fazer
 

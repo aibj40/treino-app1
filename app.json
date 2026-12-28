@@ -8,7 +8,7 @@
     "scheme": "treino",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "com.fullbodyabc.treino",
+      "bundleIdentifier": "com.aibj40.treino",
       "supportsTablet": false,
       "config": {
         "usesNonExemptEncryption": false
