@@ -34,7 +34,7 @@ Critério que manda em todas as decisões: **simplicidade para não desanimar**.
 Decisões já tomadas no código:
 
 - Expo SDK 58 com Expo Router e TypeScript. Rotas em `src/app/`.
-- Barra de abas do sistema, com `expo-router/native-tabs`.
+- Barra de abas própria, desenhada no app (`src/components/tab-bar.tsx`). A barra do sistema (`expo-router/native-tabs`) ficou de fora pelo defeito descrito na seção 14.
 - Som com `expo-audio`, vibração com `expo-haptics`, tela ligada com `expo-keep-awake`.
 - Presets, ajustes e sessões guardados com `AsyncStorage`. Na Etapa 4, o histórico de séries passa para SQLite.
 - Lógica do contador isolada em `src/lib/timer.ts`, sem React, com testes em `tests/`.
@@ -215,13 +215,13 @@ Meta: parecer um app nativo de primeira linha, moderno, limpo e fácil de entend
 
 1. Uma tela, uma tarefa, uma ação principal. O botão principal fica embaixo, ao alcance do polegar.
 2. O conteúdo manda. Fundo neutro, bastante respiro e nada de enfeite: sem gradientes pesados, sem sombras fortes, sem borda em tudo.
-3. Componentes nativos do iOS sempre que existirem (barra de abas, listas, folhas, seletores, botões). Assim o app herda o visual atual do sistema, o Liquid Glass, e continua atual quando o iOS mudar.
+3. Componentes nativos do iOS sempre que existirem (listas, folhas, seletores, botões, ícones SF Symbols). Assim o app herda o visual atual do sistema e continua atual quando o iOS mudar. A exceção é a barra de abas, que é própria (seção 14).
 4. Hierarquia por tamanho e peso da letra, e não por cor. O que importa na hora (tempo, carga, repetições) aparece em número grande.
 5. Poucas opções na tela e o resto nos ajustes. Campos já preenchidos com os valores da última vez.
 
 ### 9.2 Padrão visual
 
-- Navegação: barra de abas inferior nativa, com 4 abas, rótulo de uma palavra e ícone SF Symbols: Today, Timer, History, Settings.
+- Navegação: barra de abas inferior própria, com 4 abas, rótulo de uma palavra e ícone SF Symbols: Today, Timer, History, Settings.
 - Letra: fonte do sistema (SF Pro), respeitando o tamanho de fonte do sistema (Dynamic Type). Corpo com no mínimo 18 pt, notas com no mínimo 15 pt, títulos grandes. Números do contador e das cargas em SF Pro Rounded, bem grandes.
 - Cor: uma única cor de destaque, azul, usada só em ação principal, seleção e progresso. Fundos e textos nas cores do sistema, em modo claro e escuro. Cores de fase só no contador: âmbar na preparação, azul no exercício, verde no descanso.
 - Cartões: poucos, com cantos arredondados e sem sombra forte. Listas nativas no histórico e nos ajustes.
@@ -229,7 +229,7 @@ Meta: parecer um app nativo de primeira linha, moderno, limpo e fácil de entend
 - Movimento e toque: animações curtas e discretas, vibração leve ao concluir uma série e a cada troca de fase. Respeitar o ajuste Reduzir Movimento.
 - Acessibilidade: alvos de toque de no mínimo 44 pt, contraste alto e rótulos para o VoiceOver. Confirme os valores nas diretrizes atuais da Apple.
 - Telas vazias com uma frase de orientação e um botão, por exemplo no histórico sem sessões.
-- Rótulos das abas no maior tamanho que a barra nativa permitir.
+- Rótulos das abas com 15 pt.
 
 Valores usados no mockup, no modo claro. No modo escuro, derive das cores do sistema mantendo o mesmo contraste.
 
@@ -315,7 +315,7 @@ Critérios de aceite de cada etapa: funciona no iPhone do dono do app, com letra
 - Expo, Apple Developer Program e build sem Mac: https://expo.dev/blog/apple-developer-program-explained-free-vs-paid
 - Apple, Human Interface Guidelines, barras de abas: https://developer.apple.com/design/human-interface-guidelines/tab-bars
 - Apple, novidades de design e Liquid Glass: https://developer.apple.com/design/whats-new
-- Expo Router, abas nativas com Liquid Glass: https://docs.expo.dev/router/advanced/native-tabs/
+- Expo Router, abas nativas com Liquid Glass (não usadas, ver seção 14): https://docs.expo.dev/router/advanced/native-tabs/
 - Comparativos de apps de treino em 2026 (Strong e Hevy): https://www.jefit.com/blog/best-workout-apps-for-2026-top-7-options-tested-and-reviewed e https://www.hevyapp.com/compare/strong/
 - Claude Code na nuvem e no celular: https://code.claude.com/docs/en/web-quickstart e https://code.claude.com/docs/en/mobile
 
@@ -327,14 +327,15 @@ Atualizado em 28/12/2026.
 
 Feito e conferido fora do iPhone:
 
-- **Etapa 1.** Projeto, quatro abas nativas (Today, Timer, History, Settings), padrão visual da seção 9, ícone e configuração de build.
+- **Etapa 1.** Projeto, quatro abas (Today, Timer, History, Settings) com barra própria, padrão visual da seção 9, ícone e configuração de build.
 - **Etapa 2.** Contador com o preset padrão, presets personalizados, tela de contagem por fase, bipe, vibração e registro das sessões concluídas na aba History.
 - **Etapa 3.** Treinos A, B e C com a lista da seção 5.3 (`src/lib/plan.ts`). O próximo treino segue a sequência A, B, C a partir do último treino de academia, seja qual for o dia. Tela de treino com um exercício por vez, registro de carga e repetições (ou segundos, na prancha), valores já preenchidos com os da última vez, descanso de 75 s nas quatro primeiras posições e 45 s nas demais, com bipe no fim, mais 15 s e pular. Panturrilha como bônus opcional no fim. Treino em andamento fica salvo e pode ser retomado. Aviso quando faltam 48 h desde o último treino de academia.
 - **Checagens.** `npm run typecheck`, `npm test` (14 testes: lógica do contador e do plano), empacotamento para iOS com `npx expo export --platform ios`, e quatro treinos completos simulados na versão web em tamanho de iPhone, conferindo séries, descansos, bônus, histórico, retomada e a sequência A, B, C, A.
 
 Ainda não validado, porque depende do build no iPhone:
 
-- aparência da barra de abas nativa e as margens de topo e de base das telas;
+- se as telas respondem ao toque e rolam (nas versões 1.0 e 1.1.0 não respondiam, veja abaixo);
+- aparência da barra de abas própria, com os ícones SF Symbols, e as margens de topo e de base das telas;
 - bipe com o iPhone no modo silencioso e por cima da música;
 - vibração e tela ligada durante a contagem e o treino;
 - fonte arredondada dos números;
@@ -359,7 +360,18 @@ Build e entrega:
 - O identificador do app é `com.aibj40.treino`, criado pelo Expo Launch na primeira instalação. A assinatura guardada no Expo vale só para ele. Com outro identificador, o build automático para em "Credentials are not set up".
 - O plano gratuito do Expo dá 15 builds de iOS por mês, e a conta zera no dia 1º. Fonte: expo.dev/pricing e docs.expo.dev/billing/faq.
 - O envio à Apple usa o passo `submit`. O passo `testflight` com `build_id` exige plano pago do Expo.
-- Em 28/12/2026 o build automático e o envio à Apple passaram pela primeira vez (versão 1.1.0, com a Etapa 3 e o nome Treino AIBJ). Falta o dono do app confirmar que a versão apareceu no TestFlight. Antes disso, o envio falhava em "Prepare credentials", com "failed to resolve submission config". Pela documentação do Expo (docs.expo.dev/submit/ios), o envio sem login exige o número do app na Apple, o `ascAppId`, em `submit.production.ios` no `eas.json`. O número (6853053162, campo Apple ID em App Information no App Store Connect) foi colocado em 28/12/2026.
-- O passo de envio está com `EXPO_DEBUG` ligado para mostrar o motivo das falhas. Tirar quando a entrega estiver validada.
+- Em 28/12/2026 o build automático e o envio à Apple passaram pela primeira vez (versão 1.1.0, com a Etapa 3 e o nome Treino AIBJ). O dono do app confirmou no mesmo dia que a atualização chegou pelo TestFlight. Antes disso, o envio falhava em "Prepare credentials", com "failed to resolve submission config". Pela documentação do Expo (docs.expo.dev/submit/ios), o envio sem login exige o número do app na Apple, o `ascAppId`, em `submit.production.ios` no `eas.json`. O número (6853053162, campo Apple ID em App Information no App Store Connect) foi colocado em 28/12/2026.
+- Se o envio voltar a falhar sem dizer o motivo, ligue `EXPO_DEBUG: "1"` no `env` do passo `submit_ios` para o Expo mostrar o erro completo.
 
-Próximo passo: o dono do app atualiza pelo TestFlight e testa a Etapa 3 no iPhone. Depois, Etapa 4.
+Defeito de toque nas versões 1.0 e 1.1.0, e a troca feita na 1.1.1:
+
+- No iPhone do dono do app, as duas versões abriam e a barra de abas trocava de tela, mas o conteúdo não recebia toque nenhum: nem botões, nem rolagem. Os testes no navegador não mostram isso.
+- Causa provável, ainda não confirmada no aparelho: a barra de abas do sistema (`expo-router/native-tabs`) estava dentro do `Stack` raiz. A documentação do Expo só mostra as abas nativas na raiz do app, e há relatos do mesmo sintoma em builds de TestFlight (expo/expo#45578) e de falhas quando as abas nativas ficam dentro de uma tela de stack (software-mansion/react-native-screens#5514).
+- Na 1.1.1 as abas nativas saíram. A rota `src/app/index.tsx` mostra uma das quatro seções, que agora ficam em `src/screens/`, e a barra é desenhada com componentes simples em `src/components/tab-bar.tsx`. O `Stack` raiz continua, para abrir o contador, a edição e o treino por cima.
+- A tela de edição do contador ganhou cabeçalho próprio (Cancel e Save no conteúdo), porque botões dentro de cabeçalho nativo têm histórico de toque perdido.
+- As telas principais usam a margem de topo da área segura de forma explícita (`useSafeAreaInsets`), sem depender do ajuste automático do sistema.
+- Segurar o botão de mais ou menos para contar para sozinho depois de 60 passos, além de parar ao soltar.
+- Diagnóstico temporário: a tela Today mostra, no fim, "Version 1.1.1 · Touches: N" (`BuildCheck` em `src/components/ui.tsx` e `src/lib/touch-check.ts`). Se os toques ainda falharem, um print dessa linha diz se eles chegam ao app. Tirar depois de validar.
+- Não volte a usar `expo-router/native-tabs` sem testar no iPhone do dono do app. O `npx @expo/agent-cli lint` e a busca de documentação não rodam neste ambiente, por falta de acesso a expo.dev.
+
+Próximo passo: o dono do app atualiza para a 1.1.1 pelo TestFlight e confirma se os toques funcionam. Depois, os testes da Etapa 3 no iPhone e a Etapa 4.

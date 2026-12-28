@@ -1,7 +1,9 @@
 import { router } from 'expo-router';
-import { View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { AppState, View } from 'react-native';
 
-import { Button, Card, Pill, Pt, Screen, Title, Tx } from '@/components/ui';
+import type { TabKey } from '@/components/tab-bar';
+import { BuildCheck, Button, Card, Pill, Pt, Screen, Title, Tx } from '@/components/ui';
 import { hoursSinceGym, nextLetter } from '@/lib/plan';
 import { useStore } from '@/lib/store';
 import { Size, useTheme } from '@/theme';
@@ -24,10 +26,17 @@ const PLAN: Day[] = [
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
 const LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
-export default function Today() {
+export default function Today({ goTo }: { goTo: (tab: TabKey) => void }) {
   const t = useTheme();
   const { presets, sessions, activeWorkout } = useStore();
-  const now = new Date();
+  // The day can change while the app sits in the background: read the clock again on return.
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') setNow(new Date());
+    });
+    return () => sub.remove();
+  }, []);
   const today = now.getDay();
   const plan = PLAN[today];
   const date = now.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }).toUpperCase();
@@ -72,7 +81,7 @@ export default function Today() {
                 <Tx style={{ fontSize: Size.body, color: t.text }}>Use your interval timer for today&apos;s session.</Tx>
                 <Button
                   label="Start HIIT timer"
-                  onPress={() => (hiitPreset ? start(hiitPreset.id) : router.navigate('/timer'))}
+                  onPress={() => (hiitPreset ? start(hiitPreset.id) : goTo('timer'))}
                 />
               </>
             ) : (
@@ -145,6 +154,8 @@ export default function Today() {
         </Tx>
         <Pt>Em breve: rodízio dos exercícios e sugestão de carga.</Pt>
       </Card>
+
+      <BuildCheck />
     </Screen>
   );
 }

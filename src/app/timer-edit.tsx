@@ -1,6 +1,7 @@
-import { Stack, router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button, Card, Label, Pt, Stepper, Toggle, Tx } from '@/components/ui';
 import { DEFAULT_ID, DEFAULT_PRESET, newId, useStore } from '@/lib/store';
@@ -11,6 +12,7 @@ type NumberField = keyof typeof LIMITS;
 
 export default function TimerEdit() {
   const t = useTheme();
+  const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { presets, savePreset, deletePreset } = useStore();
   const existing = presets.find((p) => p.id === id);
@@ -44,25 +46,35 @@ export default function TimerEdit() {
       },
     ]);
 
-  const headerButton = (label: string, onPress: () => void, bold?: boolean) => (
-    <Pressable accessibilityRole="button" onPress={onPress} hitSlop={12} style={{ paddingHorizontal: 6 }}>
-      <Tx style={{ fontSize: Size.body, fontWeight: bold ? '700' : '400', color: t.accentText }}>{label}</Tx>
+  const headerButton = (label: string, onPress: () => void, side: 'left' | 'right') => (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      hitSlop={8}
+      style={({ pressed }) => [
+        styles.headerButton,
+        { alignItems: side === 'left' ? 'flex-start' : 'flex-end', opacity: pressed ? 0.6 : 1 },
+      ]}>
+      <Tx style={{ fontSize: Size.body, fontWeight: side === 'right' ? '700' : '400', color: t.accentText }}>
+        {label}
+      </Tx>
     </Pressable>
   );
 
   return (
-    <>
-      <Stack.Screen
-        options={{
-          title: existing ? 'Edit timer' : 'New timer',
-          headerLeft: () => headerButton('Cancel', () => router.back()),
-          headerRight: () => headerButton('Save', save, true),
-        }}
-      />
+    <View style={{ flex: 1, backgroundColor: t.bg }}>
+      {/* Drawn here, not in the native header: buttons inside native headers have a history of missed taps. */}
+      <View style={[styles.header, { borderBottomColor: t.line }]}>
+        {headerButton('Cancel', () => router.back(), 'left')}
+        <Tx accessibilityRole="header" numberOfLines={1} style={{ fontSize: Size.body, fontWeight: '700', color: t.text }}>
+          {existing ? 'Edit timer' : 'New timer'}
+        </Tx>
+        {headerButton('Save', save, 'right')}
+      </View>
       <ScrollView
-        style={{ flex: 1, backgroundColor: t.bg }}
-        contentContainerStyle={styles.content}
-        contentInsetAdjustmentBehavior="automatic"
+        style={{ flex: 1 }}
+        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 32 }]}
+        contentInsetAdjustmentBehavior="never"
         keyboardShouldPersistTaps="handled">
         <View style={{ gap: 6 }}>
           <View style={{ flexDirection: 'row', gap: 6, paddingLeft: 4 }}>
@@ -119,12 +131,22 @@ export default function TimerEdit() {
           <Button kind="danger" label="Delete timer" onPress={remove} />
         ) : null}
       </ScrollView>
-    </>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 32, gap: 14 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 6,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  headerButton: { minWidth: 76, minHeight: 48, justifyContent: 'center' },
+  content: { paddingHorizontal: 20, paddingTop: 16, gap: 14 },
   input: {
     height: 52,
     borderRadius: Radius.button,

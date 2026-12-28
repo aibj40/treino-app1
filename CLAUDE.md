@@ -15,7 +15,7 @@ Leia o `BRIEF.md` antes de qualquer tarefa. Ele é a especificação do app, e a
 
 - Simplicidade em primeiro lugar. Na dúvida, a opção mais fácil de usar.
 - Letras grandes sempre: corpo com no mínimo 18 pt, notas com no mínimo 15 pt.
-- Visual moderno e limpo, no padrão dos melhores apps: componentes nativos do iOS, uma cor de destaque (azul), uma ação principal por tela. Veja a seção 9 do brief e o mockup em `referencia/mockup/`.
+- Visual moderno e limpo, no padrão dos melhores apps: componentes nativos do iOS, uma cor de destaque (azul), uma ação principal por tela. Veja a seção 9 do brief e o mockup em `referencia/mockup/`. A barra de abas é própria, não a do sistema: o motivo está na seção 14 do brief.
 - O contador de tempo é uma aba do app, com o preset padrão do dono do app (10 s de preparação, 5 séries de 50 s com 10 s de descanso) e presets personalizáveis. Veja a seção 7.
 - Inglês em destaque e português em letra menor abaixo, com chave para esconder o português.
 - Só exercícios da lista da seção 5.3 do brief. Nada de lombar, remadas, modas ou movimentos complexos.

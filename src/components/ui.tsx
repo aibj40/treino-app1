@@ -1,4 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import Constants from 'expo-constants';
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -10,8 +11,10 @@ import {
   type TextProps,
   type ViewStyle,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useStore } from '@/lib/store';
+import { subscribeTouches, touchCount } from '@/lib/touch-check';
 import { Radius, Size, roundedFont, useTheme } from '@/theme';
 
 /** Text that follows the system font size, with a ceiling so layouts hold. */
@@ -27,16 +30,31 @@ export function Pt({ children, color }: { children: ReactNode; color?: string })
   return <Tx style={{ fontSize: Size.note, color: color ?? t.text2 }}>{children}</Tx>;
 }
 
-/** A tab screen: scrolls, sits under the floating tab bar, starts below the status bar. */
+/** One of the four main sections: scrolls, and starts below the status bar. */
 export function Screen({ children }: { children: ReactNode }) {
   const t = useTheme();
+  const insets = useSafeAreaInsets();
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: t.bg }}
-      contentContainerStyle={styles.screen}
-      contentInsetAdjustmentBehavior="automatic">
+      contentContainerStyle={[styles.screen, { paddingTop: insets.top + 12 }]}
+      contentInsetAdjustmentBehavior="never">
       {children}
     </ScrollView>
+  );
+}
+
+/**
+ * Temporary diagnostic line: the installed version and how many touches the main
+ * screen has received. Remove once the app is validated on the iPhone.
+ */
+export function BuildCheck() {
+  const t = useTheme();
+  const touches = useSyncExternalStore(subscribeTouches, touchCount, touchCount);
+  return (
+    <Tx style={{ fontSize: Size.note, color: t.text2, textAlign: 'center', marginTop: 8 }}>
+      Version {Constants.expoConfig?.version ?? '?'} · Touches: {touches}
+    </Tx>
   );
 }
 
@@ -108,6 +126,9 @@ type StepperProps = {
   last?: boolean;
 };
 
+/** Hold-to-repeat stops by itself after this many steps (about 5 seconds). */
+const MAX_REPEATS = 60;
+
 function HoldButton({ sign, label, onStep }: { sign: string; label: string; onStep: () => void }) {
   const t = useTheme();
   const repeat = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -124,9 +145,18 @@ function HoldButton({ sign, label, onStep }: { sign: string; label: string; onSt
       delayLongPress={350}
       onLongPress={() => {
         stop();
-        repeat.current = setInterval(onStep, 90);
+        // Counting must never run away: besides stopping when the finger lifts,
+        // it gives up by itself after a few seconds.
+        let left = MAX_REPEATS;
+        repeat.current = setInterval(() => {
+          left -= 1;
+          if (left < 0) return stop();
+          onStep();
+        }, 90);
       }}
       onPressOut={stop}
+      onTouchEnd={stop}
+      onTouchCancel={stop}
       style={({ pressed }) => [styles.step, { backgroundColor: t.accentSoft, opacity: pressed ? 0.6 : 1 }]}>
       <Tx style={{ fontSize: 26, lineHeight: 30, color: t.accentText }}>{sign}</Tx>
     </Pressable>
@@ -164,7 +194,7 @@ export function Toggle({ en, pt, value, onChange, last }: ToggleProps) {
 }
 
 const styles = StyleSheet.create({
-  screen: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 32, gap: 12 },
+  screen: { paddingHorizontal: 20, paddingBottom: 32, gap: 12 },
   card: { borderRadius: Radius.card, padding: 20, gap: 14 },
   pill: { alignSelf: 'flex-start', borderRadius: 999, paddingVertical: 4, paddingHorizontal: 12 },
   button: { borderRadius: Radius.button, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },

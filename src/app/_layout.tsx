@@ -24,12 +24,12 @@ export default function RootLayout() {
       <AudioSetup />
       <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
         <Stack>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen
             name="timer-run"
             options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }}
           />
-          <Stack.Screen name="timer-edit" options={{ presentation: 'modal', title: 'Edit timer' }} />
+          <Stack.Screen name="timer-edit" options={{ headerShown: false, presentation: 'modal' }} />
           <Stack.Screen
             name="workout"
             options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }}
