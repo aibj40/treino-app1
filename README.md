@@ -11,6 +11,7 @@ App de iPhone para musculação 3 vezes por semana e HIIT, com contador de tempo
 - Quatro abas: Today, Timer, History e Settings.
 - Contador de tempo com o aquecimento padrão (10 s de preparação e 5 séries de 50 s com 10 s de descanso, total de 5:10) e contadores personalizados.
 - Bipe e vibração a cada troca de fase, e registro das sessões concluídas no histórico.
+- Treinos A, B e C em sequência, com registro de carga e repetições, valores da última vez e descanso com bipe.
 
 ## Colocar no iPhone
 

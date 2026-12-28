@@ -323,26 +323,30 @@ A escolha dos exercícios, as faixas de repetições e os tempos de descanso sã
 
 ## 14. Estado atual
 
-Atualizado em 27/12/2026.
+Atualizado em 28/12/2026.
 
 Feito e conferido fora do iPhone:
 
 - **Etapa 1.** Projeto, quatro abas nativas (Today, Timer, History, Settings), padrão visual da seção 9, ícone e configuração de build.
 - **Etapa 2.** Contador com o preset padrão, presets personalizados, tela de contagem por fase, bipe, vibração e registro das sessões concluídas na aba History.
-- **Checagens.** `npm run typecheck`, `npm test` (5 testes da lógica do contador), empacotamento para iOS com `npx expo export --platform ios`, geração do projeto nativo com `npx expo prebuild --platform ios --no-install`, e as telas e a contagem conferidas na versão web em tamanho de iPhone, nos modos claro e escuro.
+- **Etapa 3.** Treinos A, B e C com a lista da seção 5.3 (`src/lib/plan.ts`). O próximo treino segue a sequência A, B, C a partir do último treino de academia, seja qual for o dia. Tela de treino com um exercício por vez, registro de carga e repetições (ou segundos, na prancha), valores já preenchidos com os da última vez, descanso de 75 s nas quatro primeiras posições e 45 s nas demais, com bipe no fim, mais 15 s e pular. Panturrilha como bônus opcional no fim. Treino em andamento fica salvo e pode ser retomado. Aviso quando faltam 48 h desde o último treino de academia.
+- **Checagens.** `npm run typecheck`, `npm test` (14 testes: lógica do contador e do plano), empacotamento para iOS com `npx expo export --platform ios`, e quatro treinos completos simulados na versão web em tamanho de iPhone, conferindo séries, descansos, bônus, histórico, retomada e a sequência A, B, C, A.
 
-Ainda não validado, porque depende do primeiro build no iPhone:
+Ainda não validado, porque depende do build no iPhone:
 
 - aparência da barra de abas nativa e as margens de topo e de base das telas;
 - bipe com o iPhone no modo silencioso e por cima da música;
-- vibração e tela ligada durante a contagem;
-- fonte arredondada dos números.
+- vibração e tela ligada durante a contagem e o treino;
+- fonte arredondada dos números;
+- a pergunta de sair do treino (guardar para depois ou descartar), que só aparece no iPhone.
 
 Pendências conhecidas:
 
 - O preset "HIIT 20 min" é só um exemplo (20 séries de 40 s com 20 s de descanso). Confirmar os tempos reais.
-- Não há contagem em segundo plano nem na tela bloqueada.
+- Não há contagem em segundo plano nem na tela bloqueada, nem para o contador nem para o descanso.
+- A carga começa em 10 kg na primeira vez de cada exercício e anda de 1 em 1 kg. Segurar o botão faz a contagem correr.
+- Os bonequinhos dos exercícios, o áudio de pronúncia e o vocabulário ficam para a Etapa 7.
+- O histórico ainda usa `AsyncStorage`. A passagem para SQLite, o gráfico por exercício, a sugestão de carga e a exportação são a Etapa 4.
 - O Saúde (HealthKit) ainda não está configurado. Quando entrar, exige novo build.
-- A aba Today mostra o plano da semana e inicia o aquecimento. Os treinos A, B e C entram na Etapa 3.
 
-Próximo passo: validar o primeiro build no iPhone e seguir para a Etapa 3.
+Próximo passo: validar o build no iPhone e seguir para a Etapa 4.

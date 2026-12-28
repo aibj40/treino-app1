@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -108,25 +108,44 @@ type StepperProps = {
   last?: boolean;
 };
 
-/** A labelled value with big minus and plus buttons. No keyboard needed. */
-export function Stepper({ en, pt, value, onMinus, onPlus, last }: StepperProps) {
+function HoldButton({ sign, label, onStep }: { sign: string; label: string; onStep: () => void }) {
   const t = useTheme();
-  const step = (sign: string, onPress: () => void, a11y: string) => (
+  const repeat = useRef<ReturnType<typeof setInterval> | null>(null);
+  const stop = () => {
+    if (repeat.current) clearInterval(repeat.current);
+    repeat.current = null;
+  };
+  useEffect(() => stop, []);
+  return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={a11y}
-      onPress={onPress}
+      accessibilityLabel={label}
+      onPress={onStep}
+      delayLongPress={350}
+      onLongPress={() => {
+        stop();
+        repeat.current = setInterval(onStep, 90);
+      }}
+      onPressOut={stop}
       style={({ pressed }) => [styles.step, { backgroundColor: t.accentSoft, opacity: pressed ? 0.6 : 1 }]}>
       <Tx style={{ fontSize: 26, lineHeight: 30, color: t.accentText }}>{sign}</Tx>
     </Pressable>
   );
+}
+
+/**
+ * A labelled value with big minus and plus buttons. No keyboard needed: hold a
+ * button to keep counting. `onMinus` and `onPlus` must use functional state updates.
+ */
+export function Stepper({ en, pt, value, onMinus, onPlus, last }: StepperProps) {
+  const t = useTheme();
   return (
     <View style={[styles.row, !last && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.line }]}>
       <Label en={en} pt={pt} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-        {step('−', onMinus, `Less: ${en}`)}
+        <HoldButton sign="−" label={`Less: ${en}`} onStep={onMinus} />
         <Tx style={[styles.stepValue, { color: t.text, fontFamily: roundedFont }]}>{value}</Tx>
-        {step('+', onPlus, `More: ${en}`)}
+        <HoldButton sign="+" label={`More: ${en}`} onStep={onPlus} />
       </View>
     </View>
   );

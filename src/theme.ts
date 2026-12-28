@@ -13,6 +13,9 @@ const light = {
   accentSoft: '#E6F0FA',
   onAccent: '#FFFFFF',
   danger: '#B3261E',
+  ok: '#1E7A46',
+  restSoft: '#E3F4EA',
+  restText: '#14532D',
 };
 
 const dark: typeof light = {
@@ -27,6 +30,9 @@ const dark: typeof light = {
   accentSoft: '#10263D',
   onAccent: '#FFFFFF',
   danger: '#FF6B61',
+  ok: '#5BD28A',
+  restSoft: '#12301F',
+  restText: '#B7E4C7',
 };
 
 export type Theme = typeof light;

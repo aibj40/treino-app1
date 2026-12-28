@@ -30,6 +30,10 @@ export default function RootLayout() {
             options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }}
           />
           <Stack.Screen name="timer-edit" options={{ presentation: 'modal', title: 'Edit timer' }} />
+          <Stack.Screen
+            name="workout"
+            options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }}
+          />
         </Stack>
         <StatusBar style="auto" />
       </ThemeProvider>

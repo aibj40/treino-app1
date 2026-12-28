@@ -36,7 +36,7 @@ export default function TimerRun() {
   const [now, setNow] = useState(() => Date.now());
   const lastCue = useRef<string | null>(null);
 
-  useKeepAwake();
+  useKeepAwake(undefined, { suppressDeactivateWarnings: true });
 
   const running = run.startedAt !== null;
   const elapsed = run.base + (run.startedAt !== null ? Math.max(0, now - run.startedAt) / 1000 : 0);

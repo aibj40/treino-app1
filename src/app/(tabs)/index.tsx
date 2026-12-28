@@ -2,7 +2,8 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import { Button, Card, Pill, Pt, Screen, Title, Tx } from '@/components/ui';
-import { DEFAULT_ID, useStore } from '@/lib/store';
+import { hoursSinceGym, nextLetter } from '@/lib/plan';
+import { useStore } from '@/lib/store';
 import { Size, useTheme } from '@/theme';
 
 type Day = { en: string; pt: string; tag: string; kind: 'gym' | 'hiit' | 'rest' };
@@ -25,12 +26,17 @@ const LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 export default function Today() {
   const t = useTheme();
-  const { presets } = useStore();
+  const { presets, sessions, activeWorkout } = useStore();
   const now = new Date();
   const today = now.getDay();
   const plan = PLAN[today];
   const date = now.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }).toUpperCase();
   const hiitPreset = presets.find((p) => p.hiit);
+  // A, B, C follow the last gym session, whatever the weekday.
+  const letter = activeWorkout?.letter ?? nextLetter(sessions);
+  const since = hoursSinceGym(sessions, now.getTime());
+  const tooSoon = !activeWorkout && since !== null && since < 48;
+  const openWorkout = () => router.push('/workout');
 
   const start = (id: string) => router.push({ pathname: '/timer-run', params: { id } });
 
@@ -39,27 +45,54 @@ export default function Today() {
       <Title eyebrow={date} en="Today" pt="Hoje" />
 
       <Card>
-        <Pill>{plan.kind === 'gym' ? 'Gym day' : plan.kind === 'hiit' ? 'HIIT day' : 'Recovery'}</Pill>
-        <View>
-          <Tx style={{ fontSize: Size.h2, fontWeight: '700', color: t.text }}>{plan.en}</Tx>
-          <Pt>{plan.pt}</Pt>
-        </View>
-        {plan.kind === 'gym' ? (
+        <Pill>
+          {activeWorkout ? 'In progress' : plan.kind === 'gym' ? 'Gym day' : plan.kind === 'hiit' ? 'HIIT day' : 'Recovery'}
+        </Pill>
+        {activeWorkout || plan.kind === 'gym' ? (
           <>
-            <Tx style={{ fontSize: Size.body, color: t.text }}>Start with the 5 minute warm-up.</Tx>
-            <Button label="Start warm-up" onPress={() => start(DEFAULT_ID)} />
-          </>
-        ) : plan.kind === 'hiit' ? (
-          <>
-            <Tx style={{ fontSize: Size.body, color: t.text }}>Use your interval timer for today&apos;s session.</Tx>
-            <Button
-              label="Start HIIT timer"
-              onPress={() => (hiitPreset ? start(hiitPreset.id) : router.navigate('/timer'))}
-            />
+            <View>
+              <Tx style={{ fontSize: Size.h2, fontWeight: '700', color: t.text }}>Workout {letter}</Tx>
+              <Pt>{activeWorkout ? `Treino ${letter} em andamento` : `Treino ${letter}, corpo todo`}</Pt>
+            </View>
+            <Tx style={{ fontSize: Size.body, color: t.text }}>
+              {activeWorkout
+                ? `${activeWorkout.sets.length} ${activeWorkout.sets.length === 1 ? 'set' : 'sets'} done so far.`
+                : '8 exercises · about 50 min'}
+            </Tx>
+            <Button label={activeWorkout ? 'Resume workout' : 'Start workout'} onPress={openWorkout} />
           </>
         ) : (
-          <Tx style={{ fontSize: Size.body, color: t.text }}>Recovery is part of the plan.</Tx>
+          <>
+            <View>
+              <Tx style={{ fontSize: Size.h2, fontWeight: '700', color: t.text }}>{plan.en}</Tx>
+              <Pt>{plan.pt}</Pt>
+            </View>
+            {plan.kind === 'hiit' ? (
+              <>
+                <Tx style={{ fontSize: Size.body, color: t.text }}>Use your interval timer for today&apos;s session.</Tx>
+                <Button
+                  label="Start HIIT timer"
+                  onPress={() => (hiitPreset ? start(hiitPreset.id) : router.navigate('/timer'))}
+                />
+              </>
+            ) : (
+              <Tx style={{ fontSize: Size.body, color: t.text }}>Recovery is part of the plan.</Tx>
+            )}
+            <Button
+              kind="text"
+              label={plan.kind === 'hiit' ? `Do Workout ${letter} instead` : `Do Workout ${letter} anyway`}
+              onPress={openWorkout}
+            />
+          </>
         )}
+        {tooSoon ? (
+          <View>
+            <Tx style={{ fontSize: Size.note, color: t.text2 }}>
+              Last gym session was {Math.round(since ?? 0)} h ago. The plan asks for 48 h between gym sessions.
+            </Tx>
+            <Pt>Menos de 48 h desde o último treino de academia.</Pt>
+          </View>
+        ) : null}
       </Card>
 
       <Card style={{ paddingHorizontal: 16 }}>
@@ -108,9 +141,9 @@ export default function Today() {
       <Card style={{ gap: 4 }}>
         <Tx style={{ fontSize: Size.body, fontWeight: '600', color: t.text }}>Coming next</Tx>
         <Tx style={{ fontSize: Size.body, color: t.text }}>
-          Workouts A, B and C with sets, loads and the rest timer.
+          Exercise rotation every 6 weeks and load suggestions.
         </Tx>
-        <Pt>Em breve: treinos A, B e C com séries, cargas e descanso.</Pt>
+        <Pt>Em breve: rodízio dos exercícios e sugestão de carga.</Pt>
       </Card>
     </Screen>
   );

@@ -28,8 +28,8 @@ export default function History() {
       {sessions.length === 0 ? (
         <Card style={{ gap: 4 }}>
           <Tx style={{ fontSize: Size.body, fontWeight: '600', color: t.text }}>No sessions yet</Tx>
-          <Tx style={{ fontSize: Size.body, color: t.text }}>Finish a timer and it shows up here.</Tx>
-          <Pt>Termine um contador e ele aparece aqui.</Pt>
+          <Tx style={{ fontSize: Size.body, color: t.text }}>Finish a workout or a timer and it shows up here.</Tx>
+          <Pt>Termine um treino ou um contador e ele aparece aqui.</Pt>
         </Card>
       ) : (
         <Card style={{ paddingVertical: 4, gap: 0 }}>
@@ -45,9 +45,12 @@ export default function History() {
                 <Tx style={{ fontSize: Size.note, color: t.text2 }}>
                   {new Date(s.at).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
                   {s.hiit ? ' · HIIT' : ''}
+                  {s.sets ? ` · ${s.sets.length} sets` : ''}
                 </Tx>
               </View>
-              <Tx style={{ fontSize: Size.body, color: t.text, fontVariant: ['tabular-nums'] }}>{clock(s.seconds)}</Tx>
+              <Tx style={{ fontSize: Size.body, color: t.text, fontVariant: ['tabular-nums'] }}>
+                {s.workout ? `${Math.max(1, Math.round(s.seconds / 60))} min` : clock(s.seconds)}
+              </Tx>
             </View>
           ))}
         </Card>
