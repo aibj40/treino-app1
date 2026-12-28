@@ -42,7 +42,7 @@ export default function Settings() {
       </Card>
 
       <Tx style={{ fontSize: Size.note, color: t.text2, textAlign: 'center', marginTop: 8 }}>
-        Treino {Constants.expoConfig?.version ?? ''}
+        {Constants.expoConfig?.name ?? 'Treino'} {Constants.expoConfig?.version ?? ''}
       </Tx>
     </Screen>
   );
