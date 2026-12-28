@@ -356,5 +356,10 @@ Build e entrega:
 - Como cada envio ao `main` consome um build do plano do Expo, envie uma vez por etapa, e não a cada ajuste.
 - O projeto no Expo é `@aibj40/treino`. O `app.json` leva o `owner` e o `extra.eas.projectId` dele, sem os quais o build automático para na etapa "Resolve build configuration".
 - Para ver por que um build falhou, o dono do app abre a página do workflow em expo.dev, toca no passo em vermelho e manda um print. Daqui só dá para ver, pelo GitHub, se o build começou, passou ou falhou.
+- O identificador do app é `com.aibj40.treino`, criado pelo Expo Launch na primeira instalação. A assinatura guardada no Expo vale só para ele. Com outro identificador, o build automático para em "Credentials are not set up".
+- O plano gratuito do Expo dá 15 builds de iOS por mês, e a conta zera no dia 1º. Fonte: expo.dev/pricing e docs.expo.dev/billing/faq.
+- O envio à Apple usa o passo `submit`. O passo `testflight` com `build_id` exige plano pago do Expo.
+- O build automático já passa (três vezes seguidas em 28/12/2026). O envio ainda falha em "Prepare credentials", com "failed to resolve submission config". Pela documentação do Expo (docs.expo.dev/submit/ios), o envio sem login exige o número do app na Apple, o `ascAppId`, em `submit.production.ios` no `eas.json`. Falta o dono do app informar esse número.
+- O passo de envio está com `EXPO_DEBUG` ligado para mostrar o motivo das falhas. Tirar quando a entrega estiver validada.
 
-Próximo passo: confirmar que o build automático chega ao TestFlight e seguir para a Etapa 4.
+Próximo passo: colocar o `ascAppId`, confirmar que o build automático chega ao TestFlight e seguir para a Etapa 4.
