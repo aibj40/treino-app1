@@ -359,7 +359,7 @@ Build e entrega:
 - O identificador do app é `com.aibj40.treino`, criado pelo Expo Launch na primeira instalação. A assinatura guardada no Expo vale só para ele. Com outro identificador, o build automático para em "Credentials are not set up".
 - O plano gratuito do Expo dá 15 builds de iOS por mês, e a conta zera no dia 1º. Fonte: expo.dev/pricing e docs.expo.dev/billing/faq.
 - O envio à Apple usa o passo `submit`. O passo `testflight` com `build_id` exige plano pago do Expo.
-- O build automático já passa (três vezes seguidas em 28/12/2026). O envio ainda falha em "Prepare credentials", com "failed to resolve submission config". Pela documentação do Expo (docs.expo.dev/submit/ios), o envio sem login exige o número do app na Apple, o `ascAppId`, em `submit.production.ios` no `eas.json`. O número (6853053162, campo Apple ID em App Information no App Store Connect) foi colocado em 28/12/2026.
+- Em 28/12/2026 o build automático e o envio à Apple passaram pela primeira vez (versão 1.1.0, com a Etapa 3 e o nome Treino AIBJ). Falta o dono do app confirmar que a versão apareceu no TestFlight. Antes disso, o envio falhava em "Prepare credentials", com "failed to resolve submission config". Pela documentação do Expo (docs.expo.dev/submit/ios), o envio sem login exige o número do app na Apple, o `ascAppId`, em `submit.production.ios` no `eas.json`. O número (6853053162, campo Apple ID em App Information no App Store Connect) foi colocado em 28/12/2026.
 - O passo de envio está com `EXPO_DEBUG` ligado para mostrar o motivo das falhas. Tirar quando a entrega estiver validada.
 
-Próximo passo: confirmar que o build automático chega ao TestFlight e seguir para a Etapa 4.
+Próximo passo: o dono do app atualiza pelo TestFlight e testa a Etapa 3 no iPhone. Depois, Etapa 4.
