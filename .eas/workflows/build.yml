@@ -18,6 +18,9 @@ jobs:
     name: Submit to App Store Connect
     needs: [build_ios]
     type: submit
+    # Diagnostic output while the first automatic submission is being set up.
+    env:
+      EXPO_DEBUG: "1"
     params:
       build_id: ${{ needs.build_ios.outputs.build_id }}
       profile: production
