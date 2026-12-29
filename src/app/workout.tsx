@@ -2,10 +2,12 @@ import { router } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Press } from '@/components/press';
-import { Button, Card, Pill, Pt, Stepper, Tx } from '@/components/ui';
+import { Figure } from '@/components/figure';
+import { Button, Card, Pt, Stepper, Tx } from '@/components/ui';
+import { CUES } from '@/lib/cues';
 import { lastSets, nextLetter, setText, setsText, target, workoutItems, type Item } from '@/lib/plan';
 import { playCue } from '@/lib/sound';
 import { DEFAULT_ID, useStore } from '@/lib/store';
@@ -16,7 +18,6 @@ type Draft = { key: string; w: number; r: number };
 
 export default function Workout() {
   const t = useTheme();
-  const insets = useSafeAreaInsets();
   const { sessions, settings, activeWorkout: aw, setActiveWorkout, addSession } = useStore();
   const letter = aw?.letter ?? nextLetter(sessions);
   const items = workoutItems(letter).filter((i) => !i.slot.bonus || aw?.bonus);
@@ -94,6 +95,7 @@ export default function Workout() {
           </Tx>
           <Pt>Treino {letter}, corpo todo</Pt>
           <Tx style={{ fontSize: Size.body, color: t.text2, marginTop: 6 }}>{main.length} exercises · about 50 min</Tx>
+          <Pt>Um exercício por vez. O app mostra o movimento e conta o descanso.</Pt>
         </View>
         <Card style={{ paddingVertical: 4, gap: 0 }}>
           {main.map((item, i) => (
@@ -103,13 +105,14 @@ export default function Workout() {
                 styles.listRow,
                 i < main.length - 1 && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.line },
               ]}>
-              <View style={{ flexShrink: 1 }}>
+              <View style={[styles.thumb, { backgroundColor: t.fill }]}>
+                <Figure id={item.exercise.id} width={78} />
+              </View>
+              <View style={{ flex: 1 }}>
                 <Tx style={{ fontSize: Size.body, fontWeight: '600', color: t.text }}>{item.exercise.en}</Tx>
                 <Pt>{item.exercise.pt}</Pt>
+                <Tx style={{ fontSize: Size.note, color: t.text2 }}>{target(item)}</Tx>
               </View>
-              <Tx numberOfLines={1} style={{ flexShrink: 0, fontSize: Size.note, color: t.text2 }}>
-                {target(item)}
-              </Tx>
             </View>
           ))}
         </Card>
@@ -117,6 +120,7 @@ export default function Workout() {
       <>
         <Button
           label="Start workout"
+          pt="Começar o treino"
           onPress={() =>
             setActiveWorkout({ letter, startedAt: Date.now(), index: 0, sets: [], bonus: false, restUntil: null })
           }
@@ -124,6 +128,7 @@ export default function Workout() {
         <Button
           kind="soft"
           label="Warm-up first · 5 min"
+          pt="Aquecer antes, 5 minutos"
           onPress={() => router.push({ pathname: '/timer-run', params: { id: DEFAULT_ID } })}
         />
       </>,
@@ -172,11 +177,11 @@ export default function Workout() {
         </Card>
       </>,
       <>
-        <Button label="Finish workout" onPress={finish} />
+        <Button label="Finish workout" pt="Terminar e salvar" onPress={finish} />
         {!aw.bonus ? (
-          <Button kind="soft" label="Add calf raises · bonus" onPress={() => setActiveWorkout({ ...aw, bonus: true })} />
+          <Button kind="soft" label="Add calf raises · bonus" pt="Incluir panturrilha, opcional" onPress={() => setActiveWorkout({ ...aw, bonus: true })} />
         ) : null}
-        <Button kind="text" label="Back to the last exercise" onPress={() => move(items.length - 1)} />
+        <Button kind="text" label="Back to the last exercise" pt="Voltar ao último exercício" onPress={() => move(items.length - 1)} />
       </>,
     );
   }
@@ -193,6 +198,8 @@ export default function Workout() {
   const start: Draft = { key, w: base?.w ?? 10, r: base?.r ?? ex.min };
   const cur = draft && draft.key === key ? draft : start;
   const seconds = ex.unit === 'seconds';
+  const cue = CUES[ex.id];
+  const last = doneHere[doneHere.length - 1];
 
   const bump = (field: 'w' | 'r', delta: number) =>
     setDraft((prev) => {
@@ -216,14 +223,14 @@ export default function Workout() {
   };
 
   const undo = () => {
-    const last = aw.sets.map((s) => s.ex).lastIndexOf(ex.id);
-    if (last >= 0) setActiveWorkout({ ...aw, sets: aw.sets.filter((_, i) => i !== last), restUntil: null });
+    const at = aw.sets.map((s) => s.ex).lastIndexOf(ex.id);
+    if (at >= 0) setActiveWorkout({ ...aw, sets: aw.sets.filter((_, i) => i !== at), restUntil: null });
   };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}>
       {header(`${aw.index + 1} of ${items.length}`)}
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 150 }]}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 16 }]}>
         <View style={{ flexDirection: 'row', gap: 4 }} accessibilityLabel={`Exercise ${aw.index + 1} of ${items.length}`}>
           {items.map((it, i) => (
             <View
@@ -238,54 +245,59 @@ export default function Workout() {
           ))}
         </View>
 
-        <View style={{ gap: 4, marginTop: 4 }}>
-          <Pill>
-            {item.slot.en} · {target(item)}
-          </Pill>
-          <Tx accessibilityRole="header" style={{ fontSize: Size.h2, fontWeight: '700', color: t.text, marginTop: 4 }}>
-            {ex.en}
-          </Tx>
-          <Pt>{ex.pt}</Pt>
-          {ex.note ? (
-            <Tx style={{ fontSize: Size.note, color: t.text2 }}>
-              {ex.note.en}
-              {settings.portuguese ? ` · ${ex.note.pt}` : ''}
+        <Card style={{ gap: 8, paddingVertical: 14 }}>
+          <View style={{ alignItems: 'center' }}>
+            <Figure id={ex.id} width="84%" animated />
+          </View>
+          <View>
+            <Tx accessibilityRole="header" style={{ fontSize: Size.h2, lineHeight: 34, fontWeight: '700', color: t.text }}>
+              {ex.en}
             </Tx>
+            <Pt>{ex.pt}</Pt>
+          </View>
+          {cue ? (
+            <View>
+              <Tx style={{ fontSize: Size.body, color: t.text }}>{cue.en}</Tx>
+              <Pt>{cue.pt}</Pt>
+            </View>
           ) : null}
-        </View>
-
-        <Card style={{ gap: 2, paddingVertical: 14 }}>
-          <Tx style={{ fontSize: Size.note, fontWeight: '600', color: t.text2 }}>
-            {before.length > 0 ? 'Last time' : 'First time'}
-          </Tx>
-          <Tx style={{ fontSize: Size.big, fontWeight: '700', color: t.text, fontFamily: roundedFont }}>
-            {before.length > 0 ? setsText(before, ex) : 'Start light'}
-          </Tx>
-          <Pt>{before.length > 0 ? 'Da última vez' : 'Primeira vez: comece leve e aprenda o movimento'}</Pt>
         </Card>
 
-        <Card style={{ paddingTop: 6, gap: 0 }}>
-          {doneHere.map((s, i) => (
-            <View key={s.at} style={[styles.doneRow, { borderBottomColor: t.line }]}>
-              <Tx style={{ fontSize: Size.body, color: t.text2 }}>Set {i + 1}</Tx>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                <Tx style={{ fontSize: Size.body, fontWeight: '600', color: t.text }}>{setText(s, ex)}</Tx>
-                {i === doneHere.length - 1 ? (
-                  <Press accessibilityRole="button" accessibilityLabel="Undo this set" onPress={undo} hitSlop={10}>
-                    <Tx style={{ fontSize: Size.note, fontWeight: '600', color: t.accentText }}>Undo</Tx>
-                  </Press>
-                ) : (
-                  <Tx style={{ fontSize: Size.body, fontWeight: '700', color: t.ok }}>✓</Tx>
-                )}
-              </View>
+        <Card style={{ paddingTop: 14, paddingBottom: 6, gap: 0 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+            <View style={{ flexShrink: 1 }}>
+              <Tx style={{ fontSize: Size.big, fontWeight: '700', color: t.text }}>
+                {extra ? `Extra set ${setNo}` : `Set ${setNo} of ${item.slot.sets}`}
+              </Tx>
+              <Pt>{extra ? `Série extra ${setNo}` : `Série ${setNo} de ${item.slot.sets}`}</Pt>
             </View>
-          ))}
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', paddingTop: 12 }}>
-            <Tx style={{ fontSize: Size.body, fontWeight: '700', color: t.text }}>
-              {extra ? `Extra set ${setNo}` : `Set ${setNo} of ${item.slot.sets}`}
-            </Tx>
-            <Pt>{extra ? `Série extra ${setNo}` : `Série ${setNo} de ${item.slot.sets}`}</Pt>
+            <View style={{ flexDirection: 'row', gap: 6 }}>
+              {Array.from({ length: Math.max(item.slot.sets, doneHere.length) }, (_, i) => (
+                <View
+                  key={i}
+                  style={[
+                    styles.dot,
+                    i < doneHere.length
+                      ? { backgroundColor: '#1E7A46' }
+                      : { borderWidth: 2, borderColor: i === doneHere.length ? t.accentText : t.line },
+                  ]}>
+                  <Tx style={{ fontSize: Size.note, fontWeight: '700', color: i < doneHere.length ? '#FFFFFF' : t.text2 }}>
+                    {i < doneHere.length ? '✓' : i + 1}
+                  </Tx>
+                </View>
+              ))}
+            </View>
           </View>
+          <Tx style={{ fontSize: Size.note, color: t.text2, marginTop: 8 }}>
+            {before.length > 0
+              ? `Last time: ${setsText(before, ex)}`
+              : `Goal: ${ex.min} to ${ex.max} ${seconds ? 'seconds' : ex.note ? 'reps per arm' : 'reps'}. Start light.`}
+          </Tx>
+          <Pt>
+            {before.length > 0
+              ? 'Da última vez'
+              : `Meta: ${ex.min} a ${ex.max} ${seconds ? 'segundos' : ex.note ? 'repetições por braço' : 'repetições'}. Comece leve.`}
+          </Pt>
           {ex.load ? (
             <Stepper en="Weight" pt="Carga" value={`${cur.w} kg`} onMinus={() => bump('w', -1)} onPlus={() => bump('w', 1)} />
           ) : null}
@@ -297,41 +309,59 @@ export default function Workout() {
             onPlus={() => bump('r', seconds ? 5 : 1)}
             last
           />
-          <View style={{ marginTop: 8 }}>
-            <Button label="Done" onPress={done} />
-          </View>
         </Card>
 
+        {last ? (
+          <Button
+            kind="text"
+            label={`Undo last set · ${setText(last, ex)}`}
+            pt="Desfazer a última série"
+            onPress={undo}
+          />
+        ) : null}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          {aw.index > 0 ? <Button kind="text" label="Previous" onPress={() => move(aw.index - 1)} /> : <View />}
-          <Button kind="text" label={doneHere.length > 0 ? 'Next exercise' : 'Skip exercise'} onPress={() => move(aw.index + 1)} />
+          {aw.index > 0 ? (
+            <Button kind="text" label="‹ Previous" pt="Anterior" onPress={() => move(aw.index - 1)} />
+          ) : (
+            <View />
+          )}
+          <Button
+            kind="text"
+            label={doneHere.length > 0 ? 'Next ›' : 'Skip ›'}
+            pt={doneHere.length > 0 ? 'Próximo exercício' : 'Pular exercício'}
+            onPress={() => move(aw.index + 1)}
+          />
         </View>
       </ScrollView>
 
-      {resting && !restOver ? (
-        <View style={[styles.rest, { backgroundColor: t.restSoft, bottom: insets.bottom + 12 }]}>
-          <View>
-            <Tx style={{ fontSize: Size.note, fontWeight: '600', color: t.ok }}>
-              Rest{settings.portuguese ? ' · Descanso' : ''}
-            </Tx>
-            <Tx style={[styles.restTime, { color: t.restText, fontFamily: roundedFont }]}>{clock(Math.ceil(restLeft))}</Tx>
+      <View style={styles.footer}>
+        {resting && !restOver ? (
+          <View style={[styles.rest, { backgroundColor: t.restSoft }]}>
+            <View>
+              <Tx style={{ fontSize: Size.note, fontWeight: '600', color: t.ok }}>
+                Rest{settings.portuguese ? ' · Descanso' : ''}
+              </Tx>
+              <Tx style={[styles.restTime, { color: t.restText, fontFamily: roundedFont }]}>{clock(Math.ceil(restLeft))}</Tx>
+            </View>
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <Press
+                accessibilityRole="button"
+                onPress={() => setActiveWorkout({ ...aw, restUntil: (aw.restUntil ?? Date.now()) + 15000 })}
+                style={({ pressed }) => [styles.restBtn, { backgroundColor: t.card, opacity: pressed ? 0.6 : 1 }]}>
+                <Tx style={{ fontSize: Size.body, fontWeight: '600', color: t.restText }}>+15 s</Tx>
+              </Press>
+              <Press
+                accessibilityRole="button"
+                onPress={() => setActiveWorkout({ ...aw, restUntil: null })}
+                style={({ pressed }) => [styles.restBtn, { backgroundColor: '#1E7A46', opacity: pressed ? 0.6 : 1 }]}>
+                <Tx style={{ fontSize: Size.body, fontWeight: '600', color: '#FFFFFF' }}>Skip</Tx>
+              </Press>
+            </View>
           </View>
-          <View style={{ flexDirection: 'row', gap: 8 }}>
-            <Press
-              accessibilityRole="button"
-              onPress={() => setActiveWorkout({ ...aw, restUntil: (aw.restUntil ?? Date.now()) + 15000 })}
-              style={({ pressed }) => [styles.restBtn, { backgroundColor: t.card, opacity: pressed ? 0.6 : 1 }]}>
-              <Tx style={{ fontSize: Size.body, fontWeight: '600', color: t.restText }}>+15 s</Tx>
-            </Press>
-            <Press
-              accessibilityRole="button"
-              onPress={() => setActiveWorkout({ ...aw, restUntil: null })}
-              style={({ pressed }) => [styles.restBtn, { backgroundColor: '#1E7A46', opacity: pressed ? 0.6 : 1 }]}>
-              <Tx style={{ fontSize: Size.body, fontWeight: '600', color: '#FFFFFF' }}>Skip</Tx>
-            </Press>
-          </View>
-        </View>
-      ) : null}
+        ) : (
+          <Button label="Set done" pt="Série feita, começar o descanso" onPress={done} />
+        )}
+      </View>
     </SafeAreaView>
   );
 }
@@ -347,7 +377,9 @@ const styles = StyleSheet.create({
   close: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   content: { paddingHorizontal: 20, paddingTop: 8, gap: 12 },
   footer: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 12, gap: 8 },
-  listRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 60, paddingVertical: 8 },
+  listRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 60, paddingVertical: 10 },
+  thumb: { width: 90, borderRadius: 14, paddingVertical: 6, alignItems: 'center' },
+  dot: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   doneRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -356,9 +388,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   rest: {
-    position: 'absolute',
-    left: 16,
-    right: 16,
     minHeight: 84,
     borderRadius: 28,
     paddingLeft: 22,

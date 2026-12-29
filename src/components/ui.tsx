@@ -99,11 +99,14 @@ export function Pill({ children }: { children: ReactNode }) {
   );
 }
 
-type ButtonProps = { label: string; onPress: () => void; kind?: 'primary' | 'soft' | 'text' | 'danger' };
+/** `pt` is the small Portuguese line under the label. */
+type ButtonProps = { label: string; pt?: string; onPress: () => void; kind?: 'primary' | 'soft' | 'text' | 'danger' };
 
-export function Button({ label, onPress, kind = 'primary' }: ButtonProps) {
+export function Button({ label, pt, onPress, kind = 'primary' }: ButtonProps) {
   const t = useTheme();
   const bg = kind === 'primary' ? t.accent : kind === 'soft' ? t.accentSoft : 'transparent';
+  const { settings } = useStore();
+  const small = pt && settings.portuguese ? pt : null;
   const fg = kind === 'primary' ? t.onAccent : kind === 'danger' ? t.danger : t.accentText;
   return (
     <Press
@@ -111,9 +114,10 @@ export function Button({ label, onPress, kind = 'primary' }: ButtonProps) {
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: bg, height: kind === 'primary' ? 56 : 52, opacity: pressed ? 0.7 : 1 },
+        { backgroundColor: bg, minHeight: small ? 64 : kind === 'primary' ? 56 : 52, opacity: pressed ? 0.7 : 1 },
       ]}>
       <Tx style={{ fontSize: Size.body, fontWeight: '600', color: fg }}>{label}</Tx>
+      {small ? <Tx style={{ fontSize: Size.note, color: fg, opacity: 0.85 }}>{small}</Tx> : null}
     </Press>
   );
 }

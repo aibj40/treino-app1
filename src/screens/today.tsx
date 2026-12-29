@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react';
 import { AppState, View } from 'react-native';
 
 import type { TabKey } from '@/components/tab-bar';
-import { BuildCheck, Button, Card, Pill, Pt, Screen, Title, Tx } from '@/components/ui';
-import { hoursSinceGym, nextLetter } from '@/lib/plan';
+import { Figure } from '@/components/figure';
+import { Button, Card, Pill, Pt, Screen, Title, Tx } from '@/components/ui';
+import { SLOTS, hoursSinceGym, nextLetter, workoutItems, type Letter } from '@/lib/plan';
 import { useStore } from '@/lib/store';
 import { Size, useTheme } from '@/theme';
 
@@ -25,6 +26,21 @@ const PLAN: Day[] = [
 
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
 const LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
+/** Three of the day's exercises, so it is clear at a glance what comes. */
+function Preview({ letter }: { letter: Letter }) {
+  const t = useTheme();
+  const items = workoutItems(letter).filter((i) => [0, 2, 5].includes(SLOTS.indexOf(i.slot)));
+  return (
+    <View style={{ flexDirection: 'row', gap: 8 }}>
+      {items.map((i) => (
+        <View key={i.exercise.id} style={{ flex: 1, borderRadius: 14, backgroundColor: t.fill, paddingVertical: 6 }}>
+          <Figure id={i.exercise.id} width="100%" />
+        </View>
+      ))}
+    </View>
+  );
+}
 
 export default function Today({ goTo }: { goTo: (tab: TabKey) => void }) {
   const t = useTheme();
@@ -63,12 +79,20 @@ export default function Today({ goTo }: { goTo: (tab: TabKey) => void }) {
               <Tx style={{ fontSize: Size.h2, fontWeight: '700', color: t.text }}>Workout {letter}</Tx>
               <Pt>{activeWorkout ? `Treino ${letter} em andamento` : `Treino ${letter}, corpo todo`}</Pt>
             </View>
-            <Tx style={{ fontSize: Size.body, color: t.text }}>
-              {activeWorkout
-                ? `${activeWorkout.sets.length} ${activeWorkout.sets.length === 1 ? 'set' : 'sets'} done so far.`
-                : '8 exercises · about 50 min'}
-            </Tx>
-            <Button label={activeWorkout ? 'Resume workout' : 'Start workout'} onPress={openWorkout} />
+            <Preview letter={letter} />
+            <View>
+              <Tx style={{ fontSize: Size.body, color: t.text }}>
+                {activeWorkout
+                  ? `${activeWorkout.sets.length} ${activeWorkout.sets.length === 1 ? 'set' : 'sets'} done so far`
+                  : '8 exercises · about 50 min'}
+              </Tx>
+              <Pt>{activeWorkout ? 'Séries feitas até agora' : '8 exercícios, uns 50 minutos'}</Pt>
+            </View>
+            <Button
+              label={activeWorkout ? 'Resume workout' : 'Start workout'}
+              pt={activeWorkout ? 'Continuar o treino' : 'Começar o treino'}
+              onPress={openWorkout}
+            />
           </>
         ) : (
           <>
@@ -81,6 +105,7 @@ export default function Today({ goTo }: { goTo: (tab: TabKey) => void }) {
                 <Tx style={{ fontSize: Size.body, color: t.text }}>Use your interval timer for today&apos;s session.</Tx>
                 <Button
                   label="Start HIIT timer"
+                  pt="Começar o HIIT"
                   onPress={() => (hiitPreset ? start(hiitPreset.id) : goTo('timer'))}
                 />
               </>
@@ -90,6 +115,7 @@ export default function Today({ goTo }: { goTo: (tab: TabKey) => void }) {
             <Button
               kind="text"
               label={plan.kind === 'hiit' ? `Do Workout ${letter} instead` : `Do Workout ${letter} anyway`}
+              pt={plan.kind === 'hiit' ? `Fazer o Treino ${letter} no lugar` : `Fazer o Treino ${letter} mesmo assim`}
               onPress={openWorkout}
             />
           </>
@@ -146,16 +172,6 @@ export default function Today({ goTo }: { goTo: (tab: TabKey) => void }) {
           })}
         </View>
       </Card>
-
-      <Card style={{ gap: 4 }}>
-        <Tx style={{ fontSize: Size.body, fontWeight: '600', color: t.text }}>Coming next</Tx>
-        <Tx style={{ fontSize: Size.body, color: t.text }}>
-          Exercise rotation every 6 weeks and load suggestions.
-        </Tx>
-        <Pt>Em breve: rodízio dos exercícios e sugestão de carga.</Pt>
-      </Card>
-
-      <BuildCheck />
     </Screen>
   );
 }

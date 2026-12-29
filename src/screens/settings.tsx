@@ -1,12 +1,8 @@
-import Constants from 'expo-constants';
-
-import { Button, Card, Screen, Title, Toggle, Tx } from '@/components/ui';
+import { BuildCheck, Button, Card, Screen, Title, Toggle } from '@/components/ui';
 import { playCue } from '@/lib/sound';
 import { useStore } from '@/lib/store';
-import { Size, useTheme } from '@/theme';
 
 export default function Settings() {
-  const t = useTheme();
   const { settings, setSetting } = useStore();
 
   return (
@@ -28,6 +24,7 @@ export default function Settings() {
       <Button
         kind="soft"
         label="Test beep"
+        pt="Testar o bipe"
         onPress={() => playCue('work', { sound: true, haptics: settings.haptics })}
       />
 
@@ -41,9 +38,7 @@ export default function Settings() {
         />
       </Card>
 
-      <Tx style={{ fontSize: Size.note, color: t.text2, textAlign: 'center', marginTop: 8 }}>
-        {Constants.expoConfig?.name ?? 'Treino'} {Constants.expoConfig?.version ?? ''}
-      </Tx>
+      <BuildCheck />
     </Screen>
   );
 }

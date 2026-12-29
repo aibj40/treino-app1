@@ -16,6 +16,9 @@ const light = {
   ok: '#1E7A46',
   restSoft: '#E3F4EA',
   restText: '#14532D',
+  figGear: '#A7AFBC',
+  figBody: '#5B6472',
+  figActive: '#0066B1',
 };
 
 const dark: typeof light = {
@@ -33,6 +36,9 @@ const dark: typeof light = {
   ok: '#5BD28A',
   restSoft: '#12301F',
   restText: '#B7E4C7',
+  figGear: '#5A606B',
+  figBody: '#A9B0BC',
+  figActive: '#4DA3FF',
 };
 
 export type Theme = typeof light;

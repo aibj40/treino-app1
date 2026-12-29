@@ -51,8 +51,8 @@ export default function TimerTab() {
           {tile(short(main.rest), 'Rest', 1)}
         </View>
         <View>
-          <Button label="Start" onPress={() => run(main.id)} />
-          <Button kind="text" label="Edit" onPress={() => edit(main.id)} />
+          <Button label="Start" pt="Começar" onPress={() => run(main.id)} />
+          <Button kind="text" label="Edit" pt="Editar" onPress={() => edit(main.id)} />
         </View>
       </Card>
 
@@ -95,7 +95,7 @@ export default function TimerTab() {
         </Card>
       )}
 
-      <Button kind="soft" label="+ New timer" onPress={() => edit()} />
+      <Button kind="soft" label="+ New timer" pt="Novo contador" onPress={() => edit()} />
     </Screen>
   );
 }

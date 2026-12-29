@@ -381,4 +381,12 @@ Resultado da 1.1.1 e o que mudou na 1.1.2:
 - A 1.1.2 tem o componente `Press` (`src/components/press.tsx`), que mantém o `Pressable` e acrescenta uma rede de segurança para os dois cenários. Use `Press` no lugar de `Pressable` em todo o app.
 - A linha no fim da Today agora mostra: Touches (toques recebidos), End (terminados), Cancel (cancelados pelo sistema), Press (botão acionado pelo caminho normal) e Net (acionado pela rede de segurança). Cancel alto indica cancelamento pelo sistema. End e Net altos, com Press em zero, indicam posição medida errada. Press ou Net altos sem troca de tela indicam falha depois do botão.
 
-Próximo passo: o dono do app atualiza para a 1.1.2 pelo TestFlight, confirma se as telas trocam e manda um print dessa linha. Depois, os testes da Etapa 3 no iPhone e a Etapa 4.
+Resultado da 1.1.2 (28/12/2026): Press 6, Net 0, Cancel 1 em 17 toques. O caminho normal do botão disparou e a rede de segurança não foi usada, então as duas causas suspeitas foram descartadas. O dono do app não disse se as telas trocam. Pelo comentário dele sobre o treino sem ilustração, ele parece ter aberto a tela do treino. Falta confirmar.
+
+Versão 1.2.0, a pedido do dono do app (achou o app pouco intuitivo e sentiu falta das ilustrações):
+
+- Bonequinho animado para os 31 exercícios. `tools/gen_figures.py` gera `src/lib/figures.json` e `src/components/figure.tsx` desenha com `react-native-svg`. Respeita o ajuste Reduzir Movimento.
+- Uma dica curta por exercício, em inglês e português (`src/lib/cues.ts`).
+- Tela do exercício: desenho, dica, bolinhas das séries e um único botão principal fixo embaixo. O descanso ocupa o lugar do botão enquanto corre.
+- Botões com a tradução em português embaixo (`pt` em `Button`), que some junto com a chave de tradução.
+- Today mostra três exercícios do dia. O cartão "Coming next" saiu e a linha de diagnóstico foi para o fim de Settings.

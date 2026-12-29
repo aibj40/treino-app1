@@ -80,3 +80,13 @@ test('texts for targets and logged sets', () => {
   assert.equal(setsText([{ ex: 'leg-press', w: 90, r: 12, at: 0 }, { ex: 'leg-press', w: 90, r: 10, at: 0 }], press), '90 kg × 12, 90 kg × 10');
   assert.equal(setsText([{ ex: 'front-plank', w: 0, r: 40, at: 0 }, { ex: 'front-plank', w: 0, r: 40, at: 0 }], a[7].exercise), '2 × 40 s');
 });
+
+test('every exercise has a drawing and a tip in both languages', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { CUES } = await import('../src/lib/cues.ts');
+  const figures = JSON.parse(readFileSync(new URL('../src/lib/figures.json', import.meta.url), 'utf8'));
+  for (const ex of SLOTS.flatMap((s) => s.options)) {
+    assert.ok(figures[ex.id]?.e.length > 0, `drawing: ${ex.id}`);
+    assert.ok(CUES[ex.id]?.en && CUES[ex.id]?.pt, `tip: ${ex.id}`);
+  }
+});
