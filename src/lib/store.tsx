@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
+import { saveWorkout } from './health';
 import type { Letter, LoggedSet } from './plan';
 import type { Preset } from './timer';
 
@@ -11,6 +12,8 @@ export type Settings = {
   haptics: boolean;
   /** Beep over other apps' music instead of pausing it. */
   mixWithMusic: boolean;
+  /** Connected to Apple Health (and to Oura through it). */
+  health: boolean;
 };
 
 export type Session = {
@@ -23,6 +26,8 @@ export type Session = {
   /** Gym sessions only: which workout it was and every set that was logged. */
   workout?: Letter;
   sets?: LoggedSet[];
+  /** Apple Health confirmed that it saved this session. */
+  inHealth?: boolean;
 };
 
 /** A gym workout that is under way. Saved at every change, so it survives the app being closed. */
@@ -64,7 +69,7 @@ const EXAMPLE_HIIT: Preset = {
   hiit: true,
 };
 
-const DEFAULT_SETTINGS: Settings = { portuguese: true, sound: true, haptics: true, mixWithMusic: true };
+const DEFAULT_SETTINGS: Settings = { portuguese: true, sound: true, haptics: true, mixWithMusic: true, health: false };
 
 const KEY = {
   presets: 'treino.presets.v1',
@@ -174,12 +179,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         save(KEY.settings, next);
         return next;
       }),
-    addSession: (s) =>
+    addSession: (s) => {
+      const id = newId();
+      const at = Date.now();
       setSessions((prev) => {
-        const next = [{ ...s, id: newId(), at: Date.now() }, ...prev].slice(0, 500);
+        const next = [{ ...s, id, at }, ...prev].slice(0, 500);
         save(KEY.sessions, next);
         return next;
-      }),
+      });
+      // Warm-ups stay out of Health on purpose.
+      if (!settings.health || (!s.workout && !s.hiit)) return;
+      saveWorkout(s.hiit ? 'hiit' : 'strength', at, s.seconds).then((ok) => {
+        if (!ok) return;
+        setSessions((prev) => {
+          const next = prev.map((x) => (x.id === id ? { ...x, inHealth: true } : x));
+          save(KEY.sessions, next);
+          return next;
+        });
+      });
+    },
   };
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;

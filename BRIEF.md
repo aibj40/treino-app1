@@ -390,3 +390,14 @@ Versão 1.2.0, a pedido do dono do app (achou o app pouco intuitivo e sentiu fal
 - Tela do exercício: desenho, dica, bolinhas das séries e um único botão principal fixo embaixo. O descanso ocupa o lugar do botão enquanto corre.
 - Botões com a tradução em português embaixo (`pt` em `Button`), que some junto com a chave de tradução.
 - Today mostra três exercícios do dia. O cartão "Coming next" saiu e a linha de diagnóstico foi para o fim de Settings.
+
+Versão 1.3.0, ligação com o Saúde e, por ele, com o Oura (antecipada a pedido do dono do app):
+
+- Biblioteca `@kingstinct/react-native-healthkit`. Tudo passa por `src/lib/health.ts`. Ler um tipo de dado sem a permissão ter sido pedida derruba o app, por isso o código confere antes.
+- Grava treinos A, B e C como treino de força e os contadores marcados como HIIT como treino intervalado. Aquecimento não vai. O histórico mostra "Health ✓" só quando o Saúde confirma.
+- Lê o sono da última noite (`src/lib/sleep.ts`) e o menor batimento durante o sono. Quando há mais de uma fonte, vale a do Oura, sem somar.
+- Não lê a nota de prontidão do Oura, que exige a API própria dele.
+- O build precisa de um perfil de assinatura com HealthKit. Se falhar em "Provisioning profile", o perfil guardado no Expo não foi renovado sozinho.
+- Ainda não validado no iPhone: ilustrações, pedido de permissão, leitura do sono e gravação dos treinos.
+
+Próximo passo: o dono do app confirma se as telas abrem, toca em Connect e testa um treino. Depois, Etapa 4 (gráfico e sugestão de carga).

@@ -4,6 +4,7 @@ import { AppState, View } from 'react-native';
 
 import type { TabKey } from '@/components/tab-bar';
 import { Figure } from '@/components/figure';
+import { HealthCard } from '@/components/health-card';
 import { Button, Card, Pill, Pt, Screen, Title, Tx } from '@/components/ui';
 import { SLOTS, hoursSinceGym, nextLetter, workoutItems, type Letter } from '@/lib/plan';
 import { useStore } from '@/lib/store';
@@ -129,6 +130,8 @@ export default function Today({ goTo }: { goTo: (tab: TabKey) => void }) {
           </View>
         ) : null}
       </Card>
+
+      <HealthCard />
 
       <Card style={{ paddingHorizontal: 16 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>

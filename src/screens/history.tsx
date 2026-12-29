@@ -46,6 +46,7 @@ export default function History() {
                   {new Date(s.at).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
                   {s.hiit ? ' · HIIT' : ''}
                   {s.sets ? ` · ${s.sets.length} sets` : ''}
+                  {s.inHealth ? ' · Health ✓' : ''}
                 </Tx>
               </View>
               <Tx style={{ fontSize: Size.body, color: t.text, fontVariant: ['tabular-nums'] }}>

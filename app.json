@@ -2,7 +2,7 @@
   "expo": {
     "name": "Treino AIBJ",
     "slug": "treino",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "treino",
@@ -34,6 +34,14 @@
           "microphonePermission": "O Treino não grava áudio. O microfone não é usado.",
           "enableBackgroundPlayback": false,
           "recordAudioAndroid": false
+        }
+      ],
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "O Treino lê seu sono e seus batimentos para mostrar como foi a noite antes do treino.",
+          "NSHealthUpdateUsageDescription": "O Treino grava seus treinos de academia e HIIT no Saúde.",
+          "background": false
         }
       ]
     ],
