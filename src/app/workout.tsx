@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Press } from '@/components/press';
 import { Button, Card, Pill, Pt, Stepper, Tx } from '@/components/ui';
 import { lastSets, nextLetter, setText, setsText, target, workoutItems, type Item } from '@/lib/plan';
 import { playCue } from '@/lib/sound';
@@ -59,13 +60,13 @@ export default function Workout() {
 
   const header = (right: string) => (
     <View style={styles.header}>
-      <Pressable
+      <Press
         accessibilityRole="button"
         accessibilityLabel="Close workout"
         onPress={close}
         style={({ pressed }) => [styles.close, { backgroundColor: t.card, opacity: pressed ? 0.6 : 1 }]}>
         <Tx style={{ fontSize: 20, lineHeight: 24, color: t.text }}>✕</Tx>
-      </Pressable>
+      </Press>
       <Tx style={{ fontSize: Size.body, fontWeight: '600', color: t.text }}>Workout {letter}</Tx>
       <Tx style={{ minWidth: 44, textAlign: 'right', fontSize: Size.body, fontWeight: '600', color: t.text2 }}>
         {right}
@@ -270,9 +271,9 @@ export default function Workout() {
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                 <Tx style={{ fontSize: Size.body, fontWeight: '600', color: t.text }}>{setText(s, ex)}</Tx>
                 {i === doneHere.length - 1 ? (
-                  <Pressable accessibilityRole="button" accessibilityLabel="Undo this set" onPress={undo} hitSlop={10}>
+                  <Press accessibilityRole="button" accessibilityLabel="Undo this set" onPress={undo} hitSlop={10}>
                     <Tx style={{ fontSize: Size.note, fontWeight: '600', color: t.accentText }}>Undo</Tx>
-                  </Pressable>
+                  </Press>
                 ) : (
                   <Tx style={{ fontSize: Size.body, fontWeight: '700', color: t.ok }}>✓</Tx>
                 )}
@@ -316,18 +317,18 @@ export default function Workout() {
             <Tx style={[styles.restTime, { color: t.restText, fontFamily: roundedFont }]}>{clock(Math.ceil(restLeft))}</Tx>
           </View>
           <View style={{ flexDirection: 'row', gap: 8 }}>
-            <Pressable
+            <Press
               accessibilityRole="button"
               onPress={() => setActiveWorkout({ ...aw, restUntil: (aw.restUntil ?? Date.now()) + 15000 })}
               style={({ pressed }) => [styles.restBtn, { backgroundColor: t.card, opacity: pressed ? 0.6 : 1 }]}>
               <Tx style={{ fontSize: Size.body, fontWeight: '600', color: t.restText }}>+15 s</Tx>
-            </Pressable>
-            <Pressable
+            </Press>
+            <Press
               accessibilityRole="button"
               onPress={() => setActiveWorkout({ ...aw, restUntil: null })}
               style={({ pressed }) => [styles.restBtn, { backgroundColor: '#1E7A46', opacity: pressed ? 0.6 : 1 }]}>
               <Tx style={{ fontSize: Size.body, fontWeight: '600', color: '#FFFFFF' }}>Skip</Tx>
-            </Pressable>
+            </Press>
           </View>
         </View>
       ) : null}

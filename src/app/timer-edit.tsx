@@ -1,8 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Press } from '@/components/press';
 import { Button, Card, Label, Pt, Stepper, Toggle, Tx } from '@/components/ui';
 import { DEFAULT_ID, DEFAULT_PRESET, newId, useStore } from '@/lib/store';
 import { LIMITS, clamp, clock, short, totalSeconds, type Preset } from '@/lib/timer';
@@ -47,7 +48,7 @@ export default function TimerEdit() {
     ]);
 
   const headerButton = (label: string, onPress: () => void, side: 'left' | 'right') => (
-    <Pressable
+    <Press
       accessibilityRole="button"
       onPress={onPress}
       hitSlop={8}
@@ -58,7 +59,7 @@ export default function TimerEdit() {
       <Tx style={{ fontSize: Size.body, fontWeight: side === 'right' ? '700' : '400', color: t.accentText }}>
         {label}
       </Tx>
-    </Pressable>
+    </Press>
   );
 
   return (

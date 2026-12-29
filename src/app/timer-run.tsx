@@ -2,9 +2,10 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Press } from '@/components/press';
 import { Pt, Tx } from '@/components/ui';
 import { playCue } from '@/lib/sound';
 import { useStore } from '@/lib/store';
@@ -92,13 +93,13 @@ export default function TimerRun() {
     <SafeAreaView style={[styles.screen, { backgroundColor: bg }]}>
       <StatusBar style="light" />
       <View style={styles.header}>
-        <Pressable
+        <Press
           accessibilityRole="button"
           accessibilityLabel="Close timer"
           onPress={() => router.back()}
           style={({ pressed }) => [styles.close, { opacity: pressed ? 0.6 : 1 }]}>
           <Tx style={{ fontSize: 22, lineHeight: 26, color: '#FFFFFF' }}>✕</Tx>
-        </Pressable>
+        </Press>
         <Tx numberOfLines={1} style={styles.headerTitle}>
           {preset.name}
         </Tx>
@@ -187,23 +188,23 @@ export default function TimerRun() {
 
 function BigButton({ label, color, onPress }: { label: string; color: string; onPress: () => void }) {
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       onPress={onPress}
       style={({ pressed }) => [styles.big, { opacity: pressed ? 0.8 : 1 }]}>
       <Tx style={{ fontSize: 20, fontWeight: '700', color }}>{label}</Tx>
-    </Pressable>
+    </Press>
   );
 }
 
 function SoftButton({ label, onPress }: { label: string; onPress: () => void }) {
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       onPress={onPress}
       style={({ pressed }) => [styles.soft, { opacity: pressed ? 0.6 : 1 }]}>
       <Tx style={{ fontSize: Size.body, fontWeight: '600', color: '#FFFFFF' }}>{label}</Tx>
-    </Pressable>
+    </Press>
   );
 }
 

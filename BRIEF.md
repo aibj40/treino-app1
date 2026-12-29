@@ -371,7 +371,14 @@ Defeito de toque nas versões 1.0 e 1.1.0, e a troca feita na 1.1.1:
 - A tela de edição do contador ganhou cabeçalho próprio (Cancel e Save no conteúdo), porque botões dentro de cabeçalho nativo têm histórico de toque perdido.
 - As telas principais usam a margem de topo da área segura de forma explícita (`useSafeAreaInsets`), sem depender do ajuste automático do sistema.
 - Segurar o botão de mais ou menos para contar para sozinho depois de 60 passos, além de parar ao soltar.
-- Diagnóstico temporário: a tela Today mostra, no fim, "Version 1.1.1 · Touches: N" (`BuildCheck` em `src/components/ui.tsx` e `src/lib/touch-check.ts`). Se os toques ainda falharem, um print dessa linha diz se eles chegam ao app. Tirar depois de validar.
+- Diagnóstico temporário da 1.1.1: a tela Today mostrava, no fim, "Version 1.1.1 · Touches: N" (`BuildCheck` em `src/components/ui.tsx` e `src/lib/touch-check.ts`). Se os toques ainda falharem, um print dessa linha diz se eles chegam ao app. Tirar depois de validar.
 - Não volte a usar `expo-router/native-tabs` sem testar no iPhone do dono do app. O `npx @expo/agent-cli lint` e a busca de documentação não rodam neste ambiente, por falta de acesso a expo.dev.
 
-Próximo passo: o dono do app atualiza para a 1.1.1 pelo TestFlight e confirma se os toques funcionam. Depois, os testes da Etapa 3 no iPhone e a Etapa 4.
+Resultado da 1.1.1 e o que mudou na 1.1.2:
+
+- Na 1.1.1, em 28/12/2026, o contador de toques subiu (43), mas nenhuma tela trocou, nem pela barra de abas própria. Ou seja, as abas nativas não eram a única causa: o toque chega ao app e o `onPress` do `Pressable` não dispara.
+- O pacote de iOS, rodado em Node com um renderizador nativo de mentira, troca de tela normalmente com um toque limpo. O sintoma aparece igual em dois cenários: quando o sistema cancela o toque, ou quando a posição medida do botão está errada e o dedo mexe um pouco. A causa no iPhone ainda não está confirmada.
+- A 1.1.2 tem o componente `Press` (`src/components/press.tsx`), que mantém o `Pressable` e acrescenta uma rede de segurança para os dois cenários. Use `Press` no lugar de `Pressable` em todo o app.
+- A linha no fim da Today agora mostra: Touches (toques recebidos), End (terminados), Cancel (cancelados pelo sistema), Press (botão acionado pelo caminho normal) e Net (acionado pela rede de segurança). Cancel alto indica cancelamento pelo sistema. End e Net altos, com Press em zero, indicam posição medida errada. Press ou Net altos sem troca de tela indicam falha depois do botão.
+
+Próximo passo: o dono do app atualiza para a 1.1.2 pelo TestFlight, confirma se as telas trocam e manda um print dessa linha. Depois, os testes da Etapa 3 no iPhone e a Etapa 4.

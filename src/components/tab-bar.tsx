@@ -1,7 +1,8 @@
 import { SymbolView, type SFSymbol } from 'expo-symbols';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Press } from '@/components/press';
 import { Tx } from '@/components/ui';
 import { Size, useTheme } from '@/theme';
 
@@ -35,7 +36,7 @@ export function TabBar({ value, onChange }: { value: TabKey; onChange: (tab: Tab
         const selected = tab.key === value;
         const color = selected ? t.accentText : t.text2;
         return (
-          <Pressable
+          <Press
             key={tab.key}
             accessibilityRole="tab"
             accessibilityLabel={tab.label}
@@ -55,7 +56,7 @@ export function TabBar({ value, onChange }: { value: TabKey; onChange: (tab: Tab
               style={{ fontSize: Size.note, fontWeight: selected ? '700' : '500', color }}>
               {tab.label}
             </Tx>
-          </Pressable>
+          </Press>
         );
       })}
     </View>

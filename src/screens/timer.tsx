@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Press } from '@/components/press';
 import { Button, Card, Pill, Pt, Screen, Title, Tx } from '@/components/ui';
 import { DEFAULT_ID, useStore } from '@/lib/store';
 import { clock, short, totalSeconds, type Preset } from '@/lib/timer';
@@ -69,21 +70,21 @@ export default function TimerTab() {
                 styles.row,
                 i < others.length - 1 && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.line },
               ]}>
-              <Pressable
+              <Press
                 accessibilityRole="button"
                 accessibilityLabel={`Start ${p.name}`}
                 onPress={() => run(p.id)}
                 style={({ pressed }) => ({ flex: 1, paddingVertical: 12, opacity: pressed ? 0.6 : 1 })}>
                 <Tx style={{ fontSize: Size.body, fontWeight: '600', color: t.text }}>{p.name}</Tx>
                 <Tx style={{ fontSize: Size.note, color: t.text2 }}>{summary(p)}</Tx>
-              </Pressable>
-              <Pressable
+              </Press>
+              <Press
                 accessibilityRole="button"
                 accessibilityLabel={`Edit ${p.name}`}
                 onPress={() => edit(p.id)}
                 style={({ pressed }) => [styles.editHit, { opacity: pressed ? 0.6 : 1 }]}>
                 <Tx style={{ fontSize: Size.body, fontWeight: '600', color: t.accentText }}>Edit</Tx>
-              </Pressable>
+              </Press>
             </View>
           ))}
         </Card>

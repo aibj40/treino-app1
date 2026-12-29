@@ -1,7 +1,6 @@
 import Constants from 'expo-constants';
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import {
-  Pressable,
   ScrollView,
   StyleSheet,
   Switch,
@@ -13,8 +12,9 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Press } from '@/components/press';
 import { useStore } from '@/lib/store';
-import { subscribeTouches, touchCount } from '@/lib/touch-check';
+import { subscribeTouches, touchCounts } from '@/lib/touch-check';
 import { Radius, Size, roundedFont, useTheme } from '@/theme';
 
 /** Text that follows the system font size, with a ceiling so layouts hold. */
@@ -45,15 +45,16 @@ export function Screen({ children }: { children: ReactNode }) {
 }
 
 /**
- * Temporary diagnostic line: the installed version and how many touches the main
- * screen has received. Remove once the app is validated on the iPhone.
+ * Temporary diagnostic line: the installed version and what happened to the
+ * touches on the main screen. Remove once the app is validated on the iPhone.
  */
 export function BuildCheck() {
   const t = useTheme();
-  const touches = useSyncExternalStore(subscribeTouches, touchCount, touchCount);
+  const n = useSyncExternalStore(subscribeTouches, touchCounts, touchCounts);
   return (
     <Tx style={{ fontSize: Size.note, color: t.text2, textAlign: 'center', marginTop: 8 }}>
-      Version {Constants.expoConfig?.version ?? '?'} · Touches: {touches}
+      Version {Constants.expoConfig?.version ?? '?'} · Touches: {n.start}{'\n'}
+      End {n.end} · Cancel {n.cancel} · Press {n.standard} · Net {n.net}
     </Tx>
   );
 }
@@ -105,7 +106,7 @@ export function Button({ label, onPress, kind = 'primary' }: ButtonProps) {
   const bg = kind === 'primary' ? t.accent : kind === 'soft' ? t.accentSoft : 'transparent';
   const fg = kind === 'primary' ? t.onAccent : kind === 'danger' ? t.danger : t.accentText;
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       onPress={onPress}
       style={({ pressed }) => [
@@ -113,7 +114,7 @@ export function Button({ label, onPress, kind = 'primary' }: ButtonProps) {
         { backgroundColor: bg, height: kind === 'primary' ? 56 : 52, opacity: pressed ? 0.7 : 1 },
       ]}>
       <Tx style={{ fontSize: Size.body, fontWeight: '600', color: fg }}>{label}</Tx>
-    </Pressable>
+    </Press>
   );
 }
 
@@ -138,7 +139,7 @@ function HoldButton({ sign, label, onStep }: { sign: string; label: string; onSt
   };
   useEffect(() => stop, []);
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onStep}
@@ -159,7 +160,7 @@ function HoldButton({ sign, label, onStep }: { sign: string; label: string; onSt
       onTouchCancel={stop}
       style={({ pressed }) => [styles.step, { backgroundColor: t.accentSoft, opacity: pressed ? 0.6 : 1 }]}>
       <Tx style={{ fontSize: 26, lineHeight: 30, color: t.accentText }}>{sign}</Tx>
-    </Pressable>
+    </Press>
   );
 }
 
