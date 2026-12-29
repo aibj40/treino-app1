@@ -11,6 +11,13 @@ jobs:
   build_ios:
     name: Build iOS app
     type: build
+    # Nobody is logged in to Apple during this build. With the Apple team named here,
+    # the build can use the App Store Connect key stored in Expo to check the signing
+    # profile at Apple and regenerate it when it is no longer valid (for example after
+    # a new capability, such as HealthKit, is switched on for the app identifier).
+    env:
+      EXPO_APPLE_TEAM_ID: "79LWH42GF8"
+      EXPO_APPLE_TEAM_TYPE: "INDIVIDUAL"
     params:
       platform: ios
       profile: production

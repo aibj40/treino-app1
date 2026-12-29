@@ -399,5 +399,9 @@ Versão 1.3.0, ligação com o Saúde e, por ele, com o Oura (antecipada a pedid
 - Não lê a nota de prontidão do Oura, que exige a API própria dele.
 - O build precisa de um perfil de assinatura com HealthKit. Se falhar em "Provisioning profile", o perfil guardado no Expo não foi renovado sozinho.
 - Ainda não validado no iPhone: ilustrações, pedido de permissão, leitura do sono e gravação dos treinos.
+- O build da 1.3.0 falhou em 28/12/2026, no passo "Run fastlane": o perfil de assinatura guardado no Expo "doesn't include the HealthKit capability". As versões 1.1.2 e 1.2.0 foram geradas e entregues, e o iPhone do dono do app está na 1.2.0.
+- Por que falha e como destrava, lido no código do eas-cli 28.5.0 (`SetUpTargetBuildCredentials`, `SetUpProvisioningProfile`): sem login na Apple, o build não liga capacidades no identificador do app. Ele só confere o perfil na Apple, e o regenera se estiver inválido, quando consegue se autenticar com a chave do App Store Connect guardada no Expo para os envios. Então são dois passos: o dono do app liga HealthKit no identificador `com.aibj40.treino` em developer.apple.com (Certificates, Identifiers & Profiles, Identifiers), o que invalida o perfil antigo, e o job de build leva `EXPO_APPLE_TEAM_ID` e `EXPO_APPLE_TEAM_TYPE` no `env`, para a autenticação com a chave guardada não parar na pergunta do time.
+- Se mesmo assim o build repetir o erro, a chave guardada não conseguiu gerar o perfil. O plano B é manual: regenerar o perfil no site da Apple e subir o arquivo no Expo, em Project settings, Credentials.
+- Qualquer capacidade nova da Apple (notificações, iCloud, Sign in with Apple) pede o mesmo passo manual no identificador antes do build.
 
 Próximo passo: o dono do app confirma se as telas abrem, toca em Connect e testa um treino. Depois, Etapa 4 (gráfico e sugestão de carga).
